@@ -134,10 +134,14 @@ for (const path of pages) {
         if (typeof status === 'number' && status < 400) continue;
         if (!internal && BOT_WALL.has(status)) {
           notes.push(`\`${path}\`: ${url} answered ${status} to an automated request — check it by hand`);
-        } else if (!internal && typeof status === 'string' && /timeout/i.test(status)) {
+        } else if (!internal && typeof status === 'string' && /timeout|ECONNRESET/i.test(status)) {
           // A host that drops the runner's requests instead of refusing them
           // is a bot wall too; a timeout is not evidence the page is gone.
-          notes.push(`\`${path}\`: ${url} did not answer an automated request (timeout) — check it by hand`);
+          // A reset connection is the same (myfloridalicense.com resets
+          // GitHub's runners while the page is live, Bill 2026-11-28).
+          // A 404 or an unknown domain (ENOTFOUND) still fails.
+          const why = /ECONNRESET/i.test(status) ? 'connection reset' : 'timeout';
+          notes.push(`\`${path}\`: ${url} did not answer an automated request (${why}) — check it by hand`);
         } else {
           fail(path, `broken link ${url} (${status})`);
         }
