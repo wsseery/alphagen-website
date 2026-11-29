@@ -168,6 +168,14 @@
         var n2 = (data.get('notes') || '').toString().trim();
         data.set('notes', 'Risk page: ' + risk + (n2 ? '\n\n' + n2 : ''));
       }
+      // A hidden "topic" input names what a non-insurance form is about (2026-11-29:
+      // the agency-systems page). Same treatment: the Worker would drop it.
+      var topic = (data.get('topic') || '').toString().trim();
+      data.delete('topic');
+      if (topic) {
+        var n4 = (data.get('notes') || '').toString().trim();
+        data.set('notes', 'Topic: ' + topic + (n4 ? '\n\n' + n4 : ''));
+      }
       // Attribution: the first-touch UTMs captured on landing (see agAttribution
       // below) ride in notes as one tagged line, for the same reason.
       var attr = window.agAttribution ? window.agAttribution() : null;
@@ -416,6 +424,11 @@
       var tags = AGILE.tags.slice();
       if (group) tags.push('INS-Aud-Client-' + group);
       if (tag) tags.push('INS-Line-' + tag);
+      // A form that is not an insurance-client inquiry (2026-11-29: the agency-systems
+      // page) names its own complete tag set, so it never gets the client role or the
+      // ins-web-lead welcome-campaign trigger.
+      var own = (form.getAttribute('data-agile-tags') || '').trim();
+      if (own) tags = own.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
 
       var name = (data.get('name') || '').toString().trim().split(/\s+/);
       var q = new URLSearchParams();

@@ -31,6 +31,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=20261101">
 <script defer src="/assets/js/site.js?v=20261101"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -119,13 +120,60 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   </div>
 </section>
 
-<section class="band-surface">
-  <div class="container center narrow">
+<section class="band-surface" id="assessment">
+  <div class="container narrow">
     <h2>See if it fits your agency</h2>
-    <p class="lead">Tell us how your agency quotes today and we will book a free 30-minute assessment.</p>
-    <div class="btn-row center">
-      <a href="/contact/" class="btn btn-primary" data-cta="agency_systems_assessment">Book a Free Assessment</a>
+    <p class="lead">Tell us a little about how your agency quotes today and we will set up a free 30-minute workflow assessment.</p>
+
+<form class="ag-form" method="POST" action="/api/quote" novalidate data-agile-tags="INS-Contact,INS-Src-Website,INS-Role-Agency,ins-dial-list,agency-systems-lead">
+  <input type="hidden" name="line" value="general-inquiry">
+  <input type="hidden" name="topic" value="Agency systems assessment request">
+  <fieldset>
+    <legend class="visually-hidden">Request a free agency workflow assessment</legend>
+
+    <div class="ag-field">
+      <label for="ag-agency-systems-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-agency-systems-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
     </div>
+
+    <div class="ag-field">
+      <label for="ag-agency-systems-company">Agency name <span class="ag-optional">(optional)</span></label>
+      <input id="ag-agency-systems-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-agency-systems-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-agency-systems-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-agency-systems-phone">Phone <span class="ag-optional">(optional)</span></label>
+      <input id="ag-agency-systems-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-agency-systems-notes">How does your agency quote and track submissions today?</label>
+      <textarea id="ag-agency-systems-notes" name="notes" rows="4" maxlength="3800"></textarea>
+      <p class="ag-hint">For example: team size, the networks or wholesalers you use, and where the time goes.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-agency-systems-website">Leave this field empty</label>
+      <input id="ag-agency-systems-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my free assessment</button>
+
+    <p class="ag-privacy">We use your details only to arrange your assessment. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
+<p class="form-help">Prefer to talk? Call <a href="tel:5612200402">(561) 220-0402</a> or email <a href="mailto:bill@alphageninsurance.com">bill@alphageninsurance.com</a></p>
   </div>
 </section>
 </main>
@@ -143,7 +191,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </div>
       </div>
       <div class="footer-col">
-        <h4>Get a Quote</h4>
+        <h2>Get a Quote</h2>
         <ul>
           <li><a href="/commercial-insurance-quote/">Commercial Property</a></li>
           <li><a href="/workers-compensation-insurance-quote/">Workers&#8217; Compensation</a></li>
@@ -155,7 +203,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/florida-relocation-insurance/">Florida Relocation Insurance</a></li>
