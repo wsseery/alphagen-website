@@ -313,6 +313,26 @@ section, .band { padding: clamp(3rem, 6vw, 5rem) 0; }
 .ag-form .ag-privacy a { color: var(--link); }
 .ag-form .ag-privacy a:hover { color: var(--link-hover); }
 
+/* Secure-info page (/secure-info/, 2026-11-28): neutral note, attached-file list */
+.ag-form .ag-note {
+  padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.92rem; margin: 0;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.ag-form .ag-file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.ag-form .ag-file-list:empty { display: none; }
+.ag-form .ag-file-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.5rem 0.75rem; font-size: 0.9rem;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+}
+.ag-form .ag-file-name { min-width: 0; overflow-wrap: anywhere; }
+.ag-form .ag-file-size { color: var(--text-muted); white-space: nowrap; }
+.ag-form .ag-file-remove {
+  flex: none; padding: 0.25rem; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 0.85rem; color: var(--link); text-decoration: underline;
+}
+.ag-form .ag-file-remove:hover { color: var(--link-hover); }
+
 @media (max-width: 480px) { .ag-form { padding: 1.25rem; border-radius: 10px; } }
 @media (prefers-reduced-motion: reduce) {
   .ag-form input, .ag-form select, .ag-form textarea { transition: none; }

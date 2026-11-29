@@ -30,7 +30,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261128">
 <script defer src="/assets/js/site.js?v=20261101"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -73,7 +73,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container center">
     <span class="eyebrow">Secure information</span>
     <h1>Send Us Your Details Securely</h1>
-    <p class="lead">Use this page only when Bill has asked you for it. It collects the details carriers need to finalize your policy, such as driver&#8217;s licence numbers.</p>
+    <p class="lead">Use this page only when Bill has asked you for it. It collects the details carriers need to finalize your policy, such as driver&#8217;s licence numbers and documents.</p>
   </div>
 </section>
 
@@ -81,7 +81,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container">
     <div class="section-head">
       <h2>How this page protects your information</h2>
-      <p>Driver&#8217;s licence numbers and your notes are encrypted in your own browser before anything is sent.
+      <p>Driver&#8217;s licence numbers, your notes and any files you attach are encrypted in your own browser before anything is sent.
         Only scrambled text reaches our server, and only AlphaGen Insurance Agency holds the key that unlocks it.
         We use these details only to quote and place your insurance, and we delete the submission from our system
         30 days after you send it.</p>
@@ -93,7 +93,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <legend class="visually-hidden">Secure information for AlphaGen Insurance Agency</legend>
     <noscript><p class="ag-error">This page needs JavaScript to encrypt your details before sending. Please turn it on, or email bill@alphageninsurance.com.</p></noscript>
 
-    <p class="ag-message" id="ag-secure-ref-note" hidden></p>
+    <p class="ag-note" id="ag-secure-ref-note" hidden></p>
 
     <div class="ag-field">
       <label for="ag-secure-name">Your full name<span class="ag-req" aria-hidden="true">*</span></label>
@@ -117,6 +117,17 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       <textarea id="ag-secure-notes" rows="4" maxlength="3000" autocomplete="off"></textarea>
     </div>
 
+    <!-- Shown only when the server reports that file storage is switched on. -->
+    <div class="ag-field" id="ag-secure-docs" hidden>
+      <label for="ag-secure-files">Documents <span class="ag-optional">(optional, encrypted)</span></label>
+      <p class="ag-hint">For example your declarations page, wind-mitigation report, vehicle registration or loss runs.
+        Photos are resized on your device before they are encrypted. Up to 10 files, 30 MB in total.</p>
+      <input type="file" id="ag-secure-files" class="visually-hidden" tabindex="-1" multiple
+        accept="image/*,application/pdf,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.heic,.heif">
+      <ul class="ag-file-list" id="ag-secure-file-list" aria-live="polite"></ul>
+      <div><button type="button" class="btn btn-outline" id="ag-secure-add-files">+ Add files</button></div>
+    </div>
+
     <!-- Hidden from people and from screen readers. Bots fill it; the server then
          answers as though it succeeded and stores nothing. -->
     <div class="ag-hp" aria-hidden="true">
@@ -136,7 +147,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 
 <div class="ag-form" id="ag-secure-done" hidden tabindex="-1">
   <h2>Thank you. Your details arrived safely.</h2>
-  <p>Bill has been notified and will follow up by email. You can close this page.</p>
+  <p id="ag-secure-done-detail">Bill has been notified and will follow up by email. You can close this page.</p>
 </div>
   </div>
 </section>
@@ -151,6 +162,8 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <div class="ag-field">
       <label>Driver&#8217;s licence number<span class="ag-req" aria-hidden="true">*</span></label>
       <input type="text" data-k="licence" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="characters">
+      <p class="ag-hint">Florida licence numbers are one letter followed by 12 digits.<span class="ag-photo-hint" hidden>
+        Rather send a photo of the licence? Leave this blank and attach it under Documents.</span></p>
     </div>
     <div class="ag-field">
       <label>Licence state</label>
@@ -161,10 +174,12 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 
 <script>
 /* Secure information form (2026-11-28).
-   Sensitive fields (drivers and notes) are sealed in the browser with the
-   agency's RSA-OAEP public key wrapping a one-time AES-256-GCM key. Only the
-   sealed envelope, plus the name, email and reference, is posted to
-   /api/secure. The private key never touches this site, the server or GitHub.
+   Sensitive fields (drivers, notes and attached files) are sealed in the browser
+   with the agency's RSA-OAEP public key wrapping a one-time AES-256-GCM key.
+   Each file is encrypted with that same key under its own random IV; its name
+   and type travel only inside the sealed envelope. Only sealed data, plus the
+   name, email and reference, is posted to /api/secure. The private key never
+   touches this site, the server or GitHub.
    site.js skips this form (data-ag-secure): no generate_lead, no Agile post. */
 (function () {
   'use strict';
@@ -174,9 +189,14 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   var AG_SECURE_KEY = { kid: '', spki: '' };
 
   var MAX_DRIVERS = 6;
+  var MAX_FILES = 10;
+  var MAX_FILE_BYTES = 10 * 1024 * 1024;    // per file, after resizing
+  var MAX_TOTAL_BYTES = 30 * 1024 * 1024;   // all files together
+  var IMAGE_MAX_EDGE = 2400;                // pixels on the longest side
+
   var form = document.getElementById('ag-secure-form');
   if (!form) return;
-  if (!window.crypto || !window.crypto.subtle || !window.TextEncoder || !window.fetch) {
+  if (!window.crypto || !window.crypto.subtle || !window.TextEncoder || !window.fetch || !window.FormData || !window.Blob) {
     // No in-browser encryption available: never send anything from this page.
     var btn = document.getElementById('ag-secure-submit');
     btn.disabled = true;
@@ -192,6 +212,12 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   var tpl = document.getElementById('ag-secure-driver-tpl');
   var addBtn = document.getElementById('ag-secure-add');
   var submit = document.getElementById('ag-secure-submit');
+  var docs = document.getElementById('ag-secure-docs');
+  var fileInput = document.getElementById('ag-secure-files');
+  var fileList = document.getElementById('ag-secure-file-list');
+  var addFilesBtn = document.getElementById('ag-secure-add-files');
+  var filesEnabled = false;
+  var files = [];   // the File objects the visitor picked, in order
 
   // Reference from the link Bill sends: letters, digits and dashes only.
   var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40);
@@ -213,6 +239,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       input.id = id;
       input.previousElementSibling.setAttribute('for', id);
     });
+    if (filesEnabled) node.querySelector('.ag-photo-hint').hidden = false;
     list.appendChild(node);
     addBtn.hidden = (n >= MAX_DRIVERS);
   }
@@ -224,9 +251,109 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     showError('This secure form is not switched on yet. Please email bill@alphageninsurance.com.');
   }
 
+  /* ---------------------------------------------------------- attachments */
+
+  // The upload section appears only when the server has file storage switched on.
+  fetch('/api/secure/status', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s || !s.files) return;
+      filesEnabled = true;
+      docs.hidden = false;
+      form.querySelectorAll('.ag-photo-hint').forEach(function (el) { el.hidden = false; });
+    })
+    .catch(function () { /* no uploads; the rest of the form still works */ });
+
+  function human(bytes) {
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  }
+  function isResizable(f) { return /^image\/(jpeg|png|webp)$/.test(f.type); }
+
+  function renderFiles() {
+    fileList.innerHTML = '';
+    files.forEach(function (f, i) {
+      var li = document.createElement('li');
+      var name = document.createElement('span');
+      name.className = 'ag-file-name';
+      name.textContent = f.name;
+      var size = document.createElement('span');
+      size.className = 'ag-file-size';
+      size.textContent = human(f.size);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'ag-file-remove';
+      rm.textContent = 'Remove';
+      rm.setAttribute('aria-label', 'Remove ' + f.name);
+      rm.addEventListener('click', function () { files.splice(i, 1); renderFiles(); });
+      li.appendChild(name); li.appendChild(size); li.appendChild(rm);
+      fileList.appendChild(li);
+    });
+    addFilesBtn.hidden = files.length >= MAX_FILES;
+  }
+
+  addFilesBtn.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () {
+    docs.querySelectorAll('.ag-error').forEach(function (el) { el.remove(); });
+    var problems = [];
+    Array.prototype.forEach.call(fileInput.files, function (f) {
+      if (files.length >= MAX_FILES) { problems.push('You can attach up to ' + MAX_FILES + ' files.'); return; }
+      if (!f.size) { problems.push(f.name + ' is empty.'); return; }
+      // Photos shrink before sending; anything else must already fit.
+      if (!isResizable(f) && f.size > MAX_FILE_BYTES) { problems.push(f.name + ' is larger than 10 MB.'); return; }
+      files.push(f);
+    });
+    fileInput.value = '';
+    renderFiles();
+    if (problems.length) {
+      var p = document.createElement('p');
+      p.className = 'ag-error';
+      p.setAttribute('role', 'alert');
+      p.textContent = problems.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' ');
+      fileList.insertAdjacentElement('afterend', p);
+    }
+  });
+
+  function readBytes(f) {
+    if (f.arrayBuffer) return f.arrayBuffer();
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsArrayBuffer(f);
+    });
+  }
+
+  // Photos are scaled to IMAGE_MAX_EDGE and re-saved as JPEG on this device.
+  // Anything that cannot be decoded here (HEIC in some browsers, PDFs) is sent as is.
+  function prepareFile(f) {
+    var original = function () {
+      return readBytes(f).then(function (buf) { return { name: f.name, type: f.type || 'application/octet-stream', bytes: buf }; });
+    };
+    if (!isResizable(f) || !window.createImageBitmap || !HTMLCanvasElement.prototype.toBlob) return original();
+    return createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (bmp) {
+      var scale = Math.min(1, IMAGE_MAX_EDGE / Math.max(bmp.width, bmp.height));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      var g = canvas.getContext('2d');
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, canvas.width, canvas.height);
+      g.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      if (bmp.close) bmp.close();
+      return new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', 0.85); });
+    }).then(function (blob) {
+      if (!blob || (blob.size >= f.size && f.size <= MAX_FILE_BYTES)) return original();
+      return readBytes(blob).then(function (buf) {
+        return { name: f.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', bytes: buf };
+      });
+    }).catch(original);
+  }
+
+  /* ------------------------------------------------------------- crypto */
+
   function b64(buf) {
     var bytes = new Uint8Array(buf), s = '';
-    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
     return btoa(s);
   }
   function unb64(str) {
@@ -235,21 +362,37 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     return out;
   }
 
-  function seal(payload) {
+  // Returns { envelope, blobs }: the sealed JSON and one encrypted blob per file.
+  function seal(payload, prepared) {
     var subtle = window.crypto.subtle;
-    var iv = window.crypto.getRandomValues(new Uint8Array(12));
-    var pub, aes, ct;
+    var pub, aes, blobs = [];
     return subtle.importKey('spki', unb64(AG_SECURE_KEY.spki), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['wrapKey'])
       .then(function (k) { pub = k; return subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']); })
       .then(function (k) {
         aes = k;
-        return subtle.encrypt({ name: 'AES-GCM', iv: iv }, aes, new TextEncoder().encode(JSON.stringify(payload)));
+        payload.files = [];
+        return prepared.reduce(function (chain, item, n) {
+          return chain.then(function () {
+            var fiv = window.crypto.getRandomValues(new Uint8Array(12));
+            return subtle.encrypt({ name: 'AES-GCM', iv: fiv }, aes, item.bytes).then(function (c) {
+              blobs.push(new Blob([c], { type: 'application/octet-stream' }));
+              payload.files.push({ n: n, name: item.name.slice(0, 200), type: item.type.slice(0, 100), size: item.bytes.byteLength, iv: b64(fiv) });
+            });
+          });
+        }, Promise.resolve());
       })
-      .then(function (c) { ct = c; return subtle.wrapKey('raw', aes, pub, { name: 'RSA-OAEP' }); })
-      .then(function (ek) {
-        return { v: 1, alg: 'RSA-OAEP-256+A256GCM', kid: AG_SECURE_KEY.kid, ek: b64(ek), iv: b64(iv), ct: b64(ct) };
+      .then(function () {
+        var iv = window.crypto.getRandomValues(new Uint8Array(12));
+        return subtle.encrypt({ name: 'AES-GCM', iv: iv }, aes, new TextEncoder().encode(JSON.stringify(payload)))
+          .then(function (ct) {
+            return subtle.wrapKey('raw', aes, pub, { name: 'RSA-OAEP' }).then(function (ek) {
+              return { envelope: { v: 1, alg: 'RSA-OAEP-256+A256GCM', kid: AG_SECURE_KEY.kid, ek: b64(ek), iv: b64(iv), ct: b64(ct) }, blobs: blobs };
+            });
+          });
       });
   }
+
+  /* ---------------------------------------------------------- validation */
 
   function clearErrors() {
     form.querySelectorAll('.ag-error').forEach(function (el) { el.remove(); });
@@ -276,19 +419,29 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     var emailEl = document.getElementById('ag-secure-email');
     if (!nameEl.value.trim()) { fieldError(nameEl, 'Please enter your name.'); ok = false; }
     if (!/^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(emailEl.value.trim())) { fieldError(emailEl, 'Please enter a valid email address.'); ok = false; }
+    var hasFiles = filesEnabled && files.length > 0;
     var drivers = [];
     list.querySelectorAll('.ag-secure-driver').forEach(function (row) {
       var get = function (k) { return row.querySelector('[data-k="' + k + '"]'); };
-      var d = { name: get('name').value.trim(), licence: get('licence').value.trim().toUpperCase(), state: get('state').value.trim().toUpperCase() };
+      var d = { name: get('name').value.trim(), licence: get('licence').value.trim().toUpperCase(), state: (get('state').value.trim() || 'FL').toUpperCase() };
       if (!d.name && !d.licence) return; // an untouched extra row
       if (!d.name) { fieldError(get('name'), 'Please enter this driver’s name.'); ok = false; }
-      if (!/^[A-Z0-9][A-Z0-9 -]{3,22}$/.test(d.licence)) { fieldError(get('licence'), 'Please check this licence number.'); ok = false; }
-      if (d.state && !/^[A-Z]{2}$/.test(d.state)) { fieldError(get('state'), 'Use the two-letter state code, for example FL.'); ok = false; }
+      if (!/^[A-Z]{2}$/.test(d.state)) { fieldError(get('state'), 'Use the two-letter state code, for example FL.'); ok = false; }
+      if (!d.licence) {
+        if (hasFiles) { d.licence_photo = true; }  // the visitor chose to attach a photo instead
+        else { fieldError(get('licence'), filesEnabled ? 'Please enter the licence number, or attach a photo of the licence under Documents.' : 'Please enter the licence number.'); ok = false; }
+      } else if (d.state === 'FL') {
+        var flat = d.licence.replace(/[\s-]/g, '');
+        if (!/^[A-Z]\d{12}$/.test(flat)) { fieldError(get('licence'), 'Florida licence numbers are one letter followed by 12 digits. Please check this one.'); ok = false; }
+        else d.licence = flat;
+      } else if (!/^[A-Z0-9][A-Z0-9 -]{3,22}$/.test(d.licence)) {
+        fieldError(get('licence'), 'Please check this licence number.'); ok = false;
+      }
       drivers.push(d);
     });
     var notes = document.getElementById('ag-secure-notes').value.trim();
-    if (!drivers.length && !notes) {
-      fieldError(list.querySelector('[data-k="licence"]'), 'Please add at least one driver, or a note.');
+    if (!drivers.length && !notes && !hasFiles) {
+      fieldError(list.querySelector('[data-k="licence"]'), filesEnabled ? 'Please add at least one driver, a note or a file.' : 'Please add at least one driver, or a note.');
       ok = false;
     }
     return ok ? { drivers: drivers, notes: notes, ref: ref, sealed_at: new Date().toISOString() } : null;
@@ -305,26 +458,43 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     });
   }
 
+  /* -------------------------------------------------------------- submit */
+
+  function TooBig(message) { this.message = message; }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (submit.disabled || form.getAttribute('data-busy') === '1') return;
     clearErrors();
     var payload = collect();
     if (!payload) return;
+    var chosen = filesEnabled ? files.slice() : [];
     form.setAttribute('data-busy', '1');
     submit.setAttribute('aria-busy', 'true');
     var label = submit.textContent;
-    submit.textContent = 'Encrypting…';
+    submit.textContent = chosen.length ? 'Preparing files…' : 'Encrypting…';
 
-    seal(payload).then(function (envelope) {
-      // The licence numbers leave this function only inside the envelope.
+    chosen.reduce(function (chain, f) {
+      return chain.then(function (acc) { return prepareFile(f).then(function (p) { acc.push(p); return acc; }); });
+    }, Promise.resolve([])).then(function (prepared) {
+      var total = 0;
+      prepared.forEach(function (p) {
+        if (p.bytes.byteLength > MAX_FILE_BYTES) throw new TooBig(p.name + ' is larger than 10 MB. Please remove it, or email it to bill@alphageninsurance.com.');
+        total += p.bytes.byteLength;
+      });
+      if (total > MAX_TOTAL_BYTES) throw new TooBig('Those files come to more than 30 MB. Please send fewer at a time.');
+      submit.textContent = 'Encrypting…';
+      return seal(payload, prepared);
+    }).then(function (sealed) {
+      // The licence numbers and files leave this function only in encrypted form.
       var data = new FormData();
       data.append('name', document.getElementById('ag-secure-name').value.trim());
       data.append('email', document.getElementById('ag-secure-email').value.trim());
       data.append('ref', ref);
       data.append('website', document.getElementById('ag-secure-website').value);
-      data.append('sealed', JSON.stringify(envelope));
-      submit.textContent = 'Sending…';
+      data.append('sealed', JSON.stringify(sealed.envelope));
+      sealed.blobs.forEach(function (blob, n) { data.append('file' + n, blob, 'f' + n + '.bin'); });
+      submit.textContent = sealed.blobs.length ? 'Sending (this can take a minute)…' : 'Sending…';
       return waitForToken(8000).then(function () {
         var tok = form.querySelector('[name="cf-turnstile-response"]');
         if (tok) data.append('cf-turnstile-response', tok.value);
@@ -334,19 +504,27 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       return res.json().catch(function () { return null; });
     }).then(function (body) {
       if (body && body.ok) {
+        var count = chosen.length;
         form.reset();
+        files = [];
+        renderFiles();
         form.hidden = true;
         var done = document.getElementById('ag-secure-done');
+        if (count) {
+          document.getElementById('ag-secure-done-detail').textContent =
+            'Your ' + (count === 1 ? 'file' : count + ' files') + ' arrived too. Bill has been notified and will follow up by email. You can close this page.';
+        }
         done.hidden = false;
         done.focus();
         return;
       }
       var errs = (body && body.errors) || {};
-      showError(errs.form || errs.sealed || errs.name || errs.email ||
+      showError(errs.form || errs.files || errs.sealed || errs.name || errs.email ||
         'Something went wrong. Please try again, or email bill@alphageninsurance.com.');
       if (window.turnstile) { try { window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (e) {} }
-    }).catch(function () {
-      showError('We could not send that. Please check your connection and try again, or email bill@alphageninsurance.com.');
+    }).catch(function (err) {
+      showError(err instanceof TooBig ? err.message
+        : 'We could not send that. Please check your connection and try again, or email bill@alphageninsurance.com.');
     }).then(function () {
       form.removeAttribute('data-busy');
       submit.removeAttribute('aria-busy');
