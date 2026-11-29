@@ -257,7 +257,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   /* ---------------------------------------------------------- attachments */
 
   // The upload section appears only when the server has file storage switched on.
-  fetch('/api/secure/status', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+  fetch('/api/secure/status?v=2', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (s) {
       if (!s || !s.files) return;
@@ -461,9 +461,54 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     });
   }
 
+  /* ------------------------------------------------------------ uploads */
+
+  // Each encrypted file goes up in pieces of `chunk` bytes, sent as base64 text,
+  // using the one-time upload key the server returned with the details.
+  function postPiece(url, key, text, tries) {
+    return fetch(url, { method: 'POST', body: text, credentials: 'same-origin',
+      headers: { 'Content-Type': 'text/plain', 'X-Upload-Key': key, 'Accept': 'application/json' } })
+      .then(function (res) { return res.json().catch(function () { return null; }).then(function (b) { return { res: res, b: b }; }); })
+      .then(function (r) {
+        if (r.res.ok && r.b && r.b.ok) return r.b;
+        if (tries > 1 && (r.res.status >= 500 || r.res.status === 429)) return postPiece(url, key, text, tries - 1);
+        throw new UploadFailed();
+      }, function () {
+        if (tries > 1) return postPiece(url, key, text, tries - 1);
+        throw new UploadFailed();
+      });
+  }
+
+  function uploadFiles(meta, blobs) {
+    var size = meta.chunk;
+    var total = blobs.reduce(function (a, b) { return a + b.size; }, 0), sent = 0;
+    var base = '/api/secure/chunk?id=' + encodeURIComponent(meta.id);
+    return blobs.reduce(function (chain, blob, n) {
+      return chain.then(function () { return readBytes(blob); }).then(function (buf) {
+        var pieces = Math.ceil(buf.byteLength / size), seq = Promise.resolve();
+        for (var i = 0; i < pieces; i++) {
+          (function (i) {
+            seq = seq.then(function () {
+              var part = buf.slice(i * size, Math.min(buf.byteLength, (i + 1) * size));
+              return postPiece(base + '&n=' + n + '&i=' + i, meta.upload, b64(part), 3).then(function () {
+                sent += part.byteLength;
+                submit.textContent = 'Sending files… ' + Math.min(99, Math.round(100 * sent / total)) + '%';
+              });
+            });
+          })(i);
+        }
+        return seq;
+      });
+    }, Promise.resolve()).then(function () {
+      submit.textContent = 'Finishing…';
+      return postPiece('/api/secure/finish?id=' + encodeURIComponent(meta.id), meta.upload, '', 3);
+    });
+  }
+
   /* -------------------------------------------------------------- submit */
 
   function TooBig(message) { this.message = message; }
+  function UploadFailed() { this.message = 'The files did not finish sending, so nothing was submitted. Please check your connection and press the button again, or email bill@alphageninsurance.com.'; }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -496,15 +541,19 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       data.append('ref', ref);
       data.append('website', document.getElementById('ag-secure-website').value);
       data.append('sealed', JSON.stringify(sealed.envelope));
-      sealed.blobs.forEach(function (blob, n) { data.append('file' + n, blob, 'f' + n + '.bin'); });
-      submit.textContent = sealed.blobs.length ? 'Sending (this can take a minute)…' : 'Sending…';
+      // Only the encrypted sizes go with the details; the files follow in pieces.
+      if (sealed.blobs.length) data.append('files', JSON.stringify(sealed.blobs.map(function (b) { return b.size; })));
+      submit.textContent = 'Sending…';
       return waitForToken(8000).then(function () {
         var tok = form.querySelector('[name="cf-turnstile-response"]');
         if (tok) data.append('cf-turnstile-response', tok.value);
         return fetch('/api/secure', { method: 'POST', body: data, headers: { 'Accept': 'application/json' }, credentials: 'same-origin' });
+      }).then(function (res) {
+        return res.json().catch(function () { return null; });
+      }).then(function (body) {
+        if (!body || !body.ok || !body.upload) return body;
+        return uploadFiles(body, sealed.blobs).then(function () { return body; });
       });
-    }).then(function (res) {
-      return res.json().catch(function () { return null; });
     }).then(function (body) {
       if (body && body.ok) {
         var count = chosen.length;
@@ -526,7 +575,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         'Something went wrong. Please try again, or email bill@alphageninsurance.com.');
       if (window.turnstile) { try { window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (e) {} }
     }).catch(function (err) {
-      showError(err instanceof TooBig ? err.message
+      showError(err instanceof TooBig || err instanceof UploadFailed ? err.message
         : 'We could not send that. Please check your connection and try again, or email bill@alphageninsurance.com.');
     }).then(function () {
       form.removeAttribute('data-busy');
