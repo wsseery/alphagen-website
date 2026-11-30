@@ -76,15 +76,11 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     </div>
   </div>
 </section>
-<script>
-(function () {
-  var q = new URLSearchParams(location.search);
-  // The native form fires generate_lead itself, before sending the visitor here
-  // with src=ag. Firing again would double-count every lead in GA4.
-  if (q.get('src') === 'ag') return;
-  gtag('event', 'generate_lead', { currency: 'USD', value: 1.0, form_line: (q.get('line') || 'unknown') });
-})();
-</script>
+<!-- No generate_lead here. The native .ag-form fires it in site.js after the Worker
+     answers ok, then redirects with src=ag. Every form on the site is native (no
+     JotForm), so a visit without src=ag is not a submission, and counting it made
+     GA4 report a lead the Worker never received (week of 2026-11-23). -->
+
 
 <!-- Ebook / guide delivery. Shown only for the two gate lines; hidden for every
      other value of ?line=, which is every quote form on the site. -->
@@ -99,9 +95,8 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   </div>
 </section>
 <script>
-/* Deliberately a SEPARATE function from the generate_lead block above. That one
-   returns early when the URL carries src=ag — which is exactly the case a gate
-   submission produces — so download logic placed inside it would never run. */
+/* Download logic only. It must run when the URL carries src=ag, which is exactly
+   the case a gate submission produces, and it must never fire a lead event. */
 (function () {
   var DOWNLOADS = {
     'commercial-ebook': {
