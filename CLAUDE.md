@@ -45,9 +45,10 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   `grep -rl 'class="ag-form' --include=index.html .` rather than trusting a count here. The relocation
   page has a personal and a business form; the general-inquiry forms carry a line dropdown. No
   page uses JotForm any more. The submit handler lives in `assets/js/site.js` and uses
-  `window.agTrack`. The `/thank-you/` page keeps its `?line=` handling and fires `generate_lead` only
-  when the URL lacks `src=ag`, because the form already fired it on submit — change one end without the
-  other and every lead double-counts.
+  `window.agTrack`. `generate_lead` fires **only** in `site.js`, after the Worker answers ok. The
+  `/thank-you/` page keeps its `?line=` handling but fires no lead event (2026-11-30): its old fallback for
+  visits without `src=ag` counted page visits as leads once no JotForm was left to need it. Never add a
+  lead event there again, or every lead double-counts.
 - The Worker (source: `01_AlphaGen/quote-api/worker.js` on Drive) stores only `name`, `company`,
   `email`, `phone`, `notes` and `page`, and **silently drops any other field**. That is why the
   general-inquiry line dropdown (`interest`) is folded into `notes` by `site.js` before the POST. A new
