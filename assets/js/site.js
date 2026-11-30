@@ -375,8 +375,12 @@
     api: 'o8d0am3m1ras18l8f0r0qai4hq',
     formName: 'AlphaGen Website Lead',
     formId: '4901019659730944',
-    // Every website lead. ins-web-lead is the trigger tag for the welcome campaign.
-    tags: ['INS-Contact', 'INS-Role-Client', 'INS-Src-Website', 'ins-dial-list', 'ins-web-lead']
+    // Every website lead from a prospective CLIENT. ins-web-lead is the trigger tag
+    // for the client welcome campaign.
+    tags: ['INS-Contact', 'INS-Role-Client', 'INS-Src-Website', 'ins-dial-list', 'ins-web-lead'],
+    // A referral PARTNER (title agent, lender, banker) is not a client: no client
+    // welcome campaign and no dial list. A form opts in with data-agile-role="Partner".
+    partnerTags: ['INS-Contact', 'INS-Role-Partner', 'INS-Src-Website', 'ins-web-partner']
   };
   // Forms that are not risk pages carry no data-agile-* attributes; their Worker
   // line decides the audience and, where it names one, the line tag.
@@ -413,8 +417,10 @@
       }
       if (!group && BY_LINE[line]) group = BY_LINE[line][0];
       if (!tag && BY_LINE[line]) tag = BY_LINE[line][1];
-      var tags = AGILE.tags.slice();
-      if (group) tags.push('INS-Aud-Client-' + group);
+      var role = (form.getAttribute('data-agile-role') || '').toLowerCase();
+      var isPartner = role === 'partner';
+      var tags = (isPartner ? AGILE.partnerTags : AGILE.tags).slice();
+      if (group) tags.push((isPartner ? 'INS-Aud-Partner-' : 'INS-Aud-Client-') + group);
       if (tag) tags.push('INS-Line-' + tag);
 
       var name = (data.get('name') || '').toString().trim().split(/\s+/);
