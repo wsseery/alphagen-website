@@ -95,9 +95,8 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   </div>
 </section>
 <script>
-/* Deliberately a SEPARATE function from the generate_lead block above. That one
-   returns early when the URL carries src=ag — which is exactly the case a gate
-   submission produces — so download logic placed inside it would never run. */
+/* Download logic only. It must run when the URL carries src=ag, which is exactly
+   the case a gate submission produces, and it must never fire a lead event. */
 (function () {
   var DOWNLOADS = {
     'commercial-ebook': {
