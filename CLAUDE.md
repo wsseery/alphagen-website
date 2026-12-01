@@ -59,6 +59,12 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   (welcome-campaign trigger), `INS-Aud-Client-<Commercial|Personal>` and `INS-Line-<tag>`. Risk pages
   set the last two with `data-agile-group`/`data-agile-line` on the form (from `agile_tag` in
   `data/risk-pages.json`); other forms fall back to their `line`. It never blocks the redirect.
+  **Partner forms (2026-11-30, PR #116):** a form with `data-agile-role="Partner"` (title agents,
+  lenders, bankers; first used on `/title-agents/`) gets `INS-Contact`, `INS-Role-Partner`,
+  `INS-Src-Website`, `ins-web-partner` instead, plus `INS-Aud-Partner-<group>` and `INS-Line-<tag>`.
+  It is never put on `ins-dial-list` and never triggers the client welcome campaign. Nothing in Agile
+  triggers on `ins-web-partner` yet. Any form on a page that loads no other `.ag-form` page
+  boilerplate also needs the Turnstile `api.js` tag in `<head>`, or it cannot submit.
 - `redirects.csv` records the site's 301s, served by Cloudflare Redirect Rules on the
   alphageninsurance.com zone, not Bulk Redirects. Editing the file does not change Cloudflare.
   Each new row needs a matching rule added by hand: wildcard `https://alphageninsurance.com/<old-path>*`,
