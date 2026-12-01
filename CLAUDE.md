@@ -63,8 +63,8 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   lenders, bankers; first used on `/title-agents/`) gets `INS-Contact`, `INS-Role-Partner`,
   `INS-Src-Website`, `ins-web-partner` instead, plus `INS-Aud-Partner-<group>` and `INS-Line-<tag>`.
   It is never put on `ins-dial-list` and never triggers the client welcome campaign. Nothing in Agile
-  triggers on `ins-web-partner` yet. Any form on a page that loads no other `.ag-form` page
-  boilerplate also needs the Turnstile `api.js` tag in `<head>`, or it cannot submit.
+  triggers on `ins-web-partner` yet. A page getting its first `.ag-form` also needs the Turnstile
+  `api.js` tag in `<head>` (copy it from `/contact/`), or the form cannot submit.
 - `redirects.csv` records the site's 301s, served by Cloudflare Redirect Rules on the
   alphageninsurance.com zone, not Bulk Redirects. Editing the file does not change Cloudflare.
   Each new row needs a matching rule added by hand: wildcard `https://alphageninsurance.com/<old-path>*`,
