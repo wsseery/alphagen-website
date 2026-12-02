@@ -48,7 +48,10 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   `window.agTrack`. `generate_lead` fires **only** in `site.js`, after the Worker answers ok. The
   `/thank-you/` page keeps its `?line=` handling but fires no lead event (2026-11-30): its old fallback for
   visits without `src=ag` counted page visits as leads once no JotForm was left to need it. Never add a
-  lead event there again, or every lead double-counts.
+  lead event there again, or every lead double-counts. A refused or failed submission fires
+  `ag_form_error` instead (2026-12-01), with `error_reason` (`bad_origin`, `turnstile_missing`,
+  `turnstile_failed`, `invalid:<fields>`, `http_<status>`, `network`) and `page_protocol`. Before it,
+  a failed submission left no trace anywhere.
 - The Worker (source: `01_AlphaGen/quote-api/worker.js` on Drive) stores only `name`, `company`,
   `email`, `phone`, `notes` and `page`, and **silently drops any other field**. That is why the
   general-inquiry line dropdown (`interest`) is folded into `notes` by `site.js` before the POST. A new
