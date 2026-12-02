@@ -32,6 +32,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261201">
 <script defer src="/assets/js/site.js?v=20261101"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -147,7 +148,52 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <h2>Start a conversation</h2>
     <p>Tell us what the firm does, how many people are in it, and what you currently carry. We will tell you what we would want to look at first.</p>
 
-    <p><strong><a href="/general-inquiry/" data-cta="landing_law_firm_inquiry">Send us a general inquiry &rarr;</a></strong></p>
+
+<form class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="Professional-Liability">
+  <input type="hidden" name="line" value="general-inquiry">
+  <input type="hidden" name="risk" value="Law firm (Boca Raton)">
+  <fieldset>
+    <legend class="visually-hidden">Request an insurance quote</legend>
+
+    <div class="ag-field">
+      <label for="ag-law-firm-insurance-boca-raton-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-law-firm-insurance-boca-raton-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-law-firm-insurance-boca-raton-company">Company / business name</label>
+      <input id="ag-law-firm-insurance-boca-raton-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+    <div class="ag-field">
+      <label for="ag-law-firm-insurance-boca-raton-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-law-firm-insurance-boca-raton-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-law-firm-insurance-boca-raton-phone">Phone</label>
+      <input id="ag-law-firm-insurance-boca-raton-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-law-firm-insurance-boca-raton-notes">Anything else we should know?</label>
+      <textarea id="ag-law-firm-insurance-boca-raton-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">What the business does, current insurer, renewal date — whatever helps us quote accurately.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-law-firm-insurance-boca-raton-website">Leave this field empty</label>
+      <input id="ag-law-firm-insurance-boca-raton-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my quote</button>
+
+    <p class="ag-privacy">We use your details only to prepare your quote. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
 
     <p>AlphaGen Insurance Agency &middot; 5550 Glades Road, Boca Raton, FL &middot; <a href="tel:5612200402">(561) 220-0402</a></p>
 
