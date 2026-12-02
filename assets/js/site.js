@@ -176,6 +176,7 @@
         data.set('notes', (n3 ? n3 + '\n\n' : '') + attr.line);
       }
       var line = (data.get('line') || '').toString();
+      var status = 0;
 
       fetch(form.getAttribute('action'), {
         method: 'POST',
@@ -184,6 +185,7 @@
         credentials: 'same-origin'
       })
         .then(function (res) {
+          status = res.status;
           return res.json().then(function (b) { return b; }, function () { return null; });
         })
         .then(function (body) {
@@ -205,6 +207,7 @@
             setTimeout(function () { location.href = to; }, 250);
             return;
           }
+          trackFormError(line, failReason(body, status));
           showMessages(form, (body && body.errors) || {
             form: 'Something went wrong. Please try again, or call (561) 220-0402.'
           });
@@ -212,6 +215,7 @@
           busy(form, button, false, label);
         })
         .catch(function () {
+          trackFormError(line, 'network');
           showMessages(form, {
             form: 'We could not reach the server. Please check your connection, or call (561) 220-0402.'
           });
@@ -284,6 +288,30 @@
         errors.email = 'That does not look like an email address.';
       }
       return errors;
+    }
+
+    // GA4 hears about a lead only when it succeeds (generate_lead). Without this,
+    // a submission the Worker refuses leaves no trace anywhere: no stored row, no
+    // notification email, no analytics hit. ag_form_error records why it failed.
+    function trackFormError(line, reason) {
+      if (typeof window.agTrack !== 'function') return;
+      window.agTrack('ag_form_error', {
+        form_line: line,
+        error_reason: reason,
+        page_protocol: location.protocol.replace(':', '')
+      });
+    }
+
+    // Worker answers: {error:'bad_origin'|'bad_request'} (403/400), or
+    // {errors:{field:message}} (422), where the Turnstile refusals use the
+    // 'form' key with fixed wording.
+    function failReason(body, status) {
+      if (body && body.error) return body.error;
+      var msg = body && body.errors && body.errors.form;
+      if (msg && /complete the verification/i.test(msg)) return 'turnstile_missing';
+      if (msg && /verification failed/i.test(msg)) return 'turnstile_failed';
+      if (body && body.errors) return 'invalid:' + Object.keys(body.errors).join(',');
+      return 'http_' + status;
     }
 
     // Resolves once Turnstile has filled its hidden token input, or after `ms`
