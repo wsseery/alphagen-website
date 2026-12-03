@@ -20,7 +20,9 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   link to real-estate listings, or touch DialRidge product claims. savingsre.com may appear in
   exactly three places: the two real-estate redirect stubs, and the single "See our affiliate
   site" cross-marketing link on `/relocation-and-insurance-guide/` (restored 2026-09-28 at Bill's
-  direction). No other real-estate links, listings or documents. The relocation guide PDF that
+  direction). No other real-estate links, listings or documents. The one non-link exception:
+  `assets/js/site.js` names the shared Agile CRM account (the real-estate venture's subdomain) for the
+  client-side lead post (GATE C, Bill, 2026-10-31); `content_checks.py` allows that file only. The relocation guide PDF that
   gate delivers is hosted on savingsre.com, not here.
 - FL insurance licence **G164863** (2-20 General Lines) is the **only** licence that may appear
   on this site. **Never cite 3333692** (the real-estate licence) anywhere in this repo.
@@ -37,16 +39,42 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   Links are root-relative (`/about-us/`). Do not rename or flatten these paths.
 - One stylesheet `assets/css/site.css`, one script `assets/js/site.js`. No framework, no build
   step, no node_modules. Header and footer are plain markup repeated in every page.
-- Quote pages carry the native `.ag-form` (2026-09-29), posting to `/api/quote` — a Cloudflare Worker
-  guarded by Turnstile — with a hidden `line` value per form (ten forms on nine pages; the relocation
-  page has a personal and a business form). The submit handler lives in `assets/js/site.js` and uses
-  `window.agTrack`. The `/thank-you/` page keeps its `?line=` handling and fires `generate_lead` only
-  when the URL lacks `src=ag`, because the form already fired it on submit — change one end without the
-  other and every lead double-counts. The two ebook gates still use their JotForm embeds.
-- `redirects.csv` is the Cloudflare Bulk Redirects import; each old path also has a meta-refresh
-  stub so redirects work before the Cloudflare list is enabled.
-- **No `CNAME` file until cutover.** Adding it (and enabling the Pages custom domain) is Bill's
-  step in the migration plan, Phase 6.
+- Quote pages, landing pages, blog posts, the ebook gates, the homepage, `/get-a-quote/` and
+  `/contact/` carry the native `.ag-form` (2026-09-29), posting to `/api/quote` — a Cloudflare Worker
+  guarded by Turnstile — with a hidden `line` value per form. List them with
+  `grep -rl 'class="ag-form' --include=index.html .` rather than trusting a count here. The relocation
+  page has a personal and a business form; the general-inquiry forms carry a line dropdown. No
+  page uses JotForm any more. The submit handler lives in `assets/js/site.js` and uses
+  `window.agTrack`. `generate_lead` fires **only** in `site.js`, after the Worker answers ok. The
+  `/thank-you/` page keeps its `?line=` handling but fires no lead event (2026-11-30): its old fallback for
+  visits without `src=ag` counted page visits as leads once no JotForm was left to need it. Never add a
+  lead event there again, or every lead double-counts. A refused or failed submission fires
+  `ag_form_error` instead (2026-12-01), with `error_reason` (`bad_origin`, `turnstile_missing`,
+  `turnstile_failed`, `invalid:<fields>`, `http_<status>`, `network`) and `page_protocol`. Before it,
+  a failed submission left no trace anywhere.
+- The Worker (source: `01_AlphaGen/quote-api/worker.js` on Drive) stores only `name`, `company`,
+  `email`, `phone`, `notes` and `page`, and **silently drops any other field**. That is why the
+  general-inquiry line dropdown (`interest`) is folded into `notes` by `site.js` before the POST. A new
+  form field needs the same treatment or a Worker change, or its value is lost.
+- **Agile CRM (2026-10-31).** After the Worker answers ok, `window.agAgile` in `site.js` sends the
+  lead to the Agile web form "AlphaGen Website Lead" (form id 4901019659730944) in the background (GET, `no-cors`, `keepalive`)
+  with tags `INS-Contact`, `INS-Role-Client`, `INS-Src-Website`, `ins-dial-list`, `ins-web-lead`
+  (welcome-campaign trigger), `INS-Aud-Client-<Commercial|Personal>` and `INS-Line-<tag>`. Risk pages
+  set the last two with `data-agile-group`/`data-agile-line` on the form (from `agile_tag` in
+  `data/risk-pages.json`); other forms fall back to their `line`. It never blocks the redirect.
+  **Partner forms (2026-11-30, PR #116):** a form with `data-agile-role="Partner"` (title agents,
+  lenders, bankers; first used on `/title-agents/`) gets `INS-Contact`, `INS-Role-Partner`,
+  `INS-Src-Website`, `ins-web-partner` instead, plus `INS-Aud-Partner-<group>` and `INS-Line-<tag>`.
+  It is never put on `ins-dial-list` and never triggers the client welcome campaign. Nothing in Agile
+  triggers on `ins-web-partner` yet. A page getting its first `.ag-form` also needs the Turnstile
+  `api.js` tag in `<head>` (copy it from `/contact/`), or the form cannot submit.
+- `redirects.csv` records the site's 301s, served by Cloudflare Redirect Rules on the
+  alphageninsurance.com zone, not Bulk Redirects. Editing the file does not change Cloudflare.
+  Each new row needs a matching rule added by hand: wildcard `https://alphageninsurance.com/<old-path>*`,
+  static target, 301, "Preserve query string" on when `?src=` tags must carry through.
+  10-rule cap (7 used). Old paths may keep a meta-refresh stub as a fallback.
+- **The domain cutover is done.** `CNAME` (`alphageninsurance.com`, added 2026-09-28) is live and the
+  Pages custom domain is on. Never delete or edit `CNAME`: it takes the site off its domain.
 
 ## Conventions
 
