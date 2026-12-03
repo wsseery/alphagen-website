@@ -25,11 +25,31 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <meta name="twitter:description" content="Your buyer can&#8217;t close without bound insurance. Send them one link for a quote and a binder in the form lenders typically require.">
 <meta name="twitter:image" content="https://alphageninsurance.com/assets/img/alphagen-og.png">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101">
+<link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261201">
 <script defer src="/assets/js/site.js?v=20261101"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alphageninsurance.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Your buyer can’t close without bound insurance",
+      "item": "https://alphageninsurance.com/title-agents/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -104,6 +124,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       <li><strong>Flood.</strong> A separate policy from homeowners. Where the lender determines the property sits in a special flood hazard area, that is a second placement with its own timeline — start it at contract, not at clear-to-close. More on <a href="/flood-insurance-florida/">Florida flood insurance</a>.</li>
       <li><strong>Commercial property.</strong> For the investor, small-business and mixed-use side of your book. <a href="/commercial-property-insurance-florida/" data-label="title_agent_lp_commercial">Commercial property insurance in Florida</a>.</li>
     </ul>
+    <p class="small">AlphaGen is an independent agency with access to multiple insurance markets, which is how a risk gets shopped rather than placed with whoever is nearest to hand.</p>
   </div>
 </section>
 
@@ -113,6 +134,58 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p>There isn&#8217;t one. No referral fee, no revenue share, no gift, no marketing spend and no reciprocal-referral promise, in either direction. Title insurance is a settlement service, and arrangements like that are what the Real Estate Settlement Procedures Act prohibits.</p>
     <p>What we&#8217;re offering is narrower and more useful: a number your buyer can call when they don&#8217;t have one, so your file closes on the date it was supposed to.</p>
     <p>If your office already has someone, keep the link anyway for the week your usual person is out.</p>
+  </div>
+</section>
+
+<section id="ask">
+  <div class="container narrow">
+    <h2>Rather we called you?</h2>
+    <p>Send this and we will come back to you — no obligation, and nothing changes hands. If you would sooner just keep the quote link on your checklist, that works too.</p>
+
+<form class="ag-form" method="POST" action="/api/quote" novalidate data-agile-role="Partner" data-agile-line="Title-Agent">
+  <input type="hidden" name="line" value="general-inquiry">
+  <input type="hidden" name="risk" value="Title agent enquiry">
+  <fieldset>
+    <legend class="visually-hidden">Ask AlphaGen Insurance a question</legend>
+
+    <div class="ag-field">
+      <label for="ag-title-agents-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-title-agents-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-title-agents-company">Title agency</label>
+      <input id="ag-title-agents-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+    <div class="ag-field">
+      <label for="ag-title-agents-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-title-agents-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-title-agents-phone">Phone</label>
+      <input id="ag-title-agents-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-title-agents-notes">What would you like to know?</label>
+      <textarea id="ag-title-agents-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">Turnaround times, what we can write, how a binder reaches your file — whatever is useful.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-title-agents-website">Leave this field empty</label>
+      <input id="ag-title-agents-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Send my question</button>
+
+    <p class="ag-privacy">We use your details only to answer you. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
   </div>
 </section>
 
@@ -139,7 +212,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </div>
       </div>
       <div class="footer-col">
-        <h4>Get a Quote</h4>
+        <h2>Get a Quote</h2>
         <ul>
           <li><a href="/commercial-insurance-quote/">Commercial Property</a></li>
           <li><a href="/workers-compensation-insurance-quote/">Workers&#8217; Compensation</a></li>
@@ -151,12 +224,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/florida-relocation-insurance/">Florida Relocation Insurance</a></li>
           <li><a href="/relocation-and-insurance-guide/">Relocation &amp; Insurance Guide</a></li>
           <li><a href="/commercial-insurance-quote/download-commercial-insurance-ebook/">Commercial Insurance Ebook</a></li>
+          <li><a href="/title-agents/">For Title Agents</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
