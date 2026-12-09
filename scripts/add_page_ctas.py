@@ -33,6 +33,11 @@ LOCAL = [
     "contractor-insurance-fort-lauderdale",
     "multifamily-hoa-insurance-broward-county",
     "flood-insurance-boca-raton",
+    # A5 (2026-12-09). Strip only: no magnet box, because the box's data-cta link
+    # counts as a second CTA under .github/checks/sitelib.py ctas(), and a NEW page
+    # must have exactly one (content-rules).
+    "commercial-property-insurance-boca-raton",
+    "restaurant-insurance-fort-lauderdale",
 ]
 # Which magnet goes where (Bill's W1 brief: relocation -> relocation pages,
 # cyber -> cyber pages/posts, ebook -> commercial pages). Risk pages get theirs
