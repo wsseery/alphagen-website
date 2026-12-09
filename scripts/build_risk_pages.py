@@ -318,7 +318,7 @@ def risk_page(page, cfg, by_slug, parts):
 <section>
   <div class="container article">
     <p class="small"><a href="/">Home</a> &rsaquo; <a href="/{HUB_SLUG}/">{NAV_LABEL}</a> &rsaquo; {e(page['h1'])}</p>
-    <h1>{e(page['h1'])}</h1>
+    <h1>{e(page.get('h1_display', page['h1']))}</h1>
     {CTA_STRIP}
     <p class="lead">{page['intro']}</p>
     <p>{cfg['agency_line']}</p>
@@ -483,7 +483,7 @@ def validate(data, built):
             errs.append(f"{p['slug']}: title {len(p['title'])} chars > 60")
         if len(p["description"]) > 155:
             errs.append(f"{p['slug']}: description {len(p['description'])} chars > 155")
-        for field in ("title", "description", "h1"):
+        for field in ("title", "description", "h1", "h1_display"):
             if DOLLAR_RE.search(p.get(field, "")) or "%" in p.get(field, ""):
                 errs.append(f"{p['slug']}: a price or rate in {field}")
     for p in data["pages"]:
