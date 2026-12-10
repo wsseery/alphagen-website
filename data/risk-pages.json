@@ -44,6 +44,34 @@
       [
         "/restaurant-insurance-fort-lauderdale/",
         "Restaurant insurance in Fort Lauderdale"
+      ],
+      [
+        "/restaurant-insurance-west-palm-beach/",
+        "Restaurant insurance in West Palm Beach"
+      ],
+      [
+        "/restaurant-insurance-delray-beach/",
+        "Restaurant insurance in Delray Beach"
+      ],
+      [
+        "/contractor-insurance-boca-raton/",
+        "Contractor insurance in Boca Raton"
+      ],
+      [
+        "/commercial-property-insurance-fort-lauderdale/",
+        "Commercial property insurance in Fort Lauderdale"
+      ],
+      [
+        "/commercial-property-insurance-west-palm-beach/",
+        "Commercial property insurance in West Palm Beach"
+      ],
+      [
+        "/multifamily-hoa-insurance-broward-county/",
+        "Multifamily and HOA insurance in Broward County"
+      ],
+      [
+        "/multifamily-hoa-insurance-palm-beach-county/",
+        "Multifamily and HOA insurance in Palm Beach County"
       ]
     ],
     "faqs": [
@@ -475,11 +503,15 @@
         "landlord-insurance-florida",
         "builders-risk-insurance-florida",
         "/commercial-property-insurance-boca-raton/",
+        "/commercial-property-insurance-fort-lauderdale/",
+        "/commercial-property-insurance-west-palm-beach/",
         "/blog/debris-removal-coverage-commercial-property/"
       ],
       "related_labels": {
         "/commercial-property-insurance-boca-raton/": "Commercial property insurance in Boca Raton",
-        "/blog/debris-removal-coverage-commercial-property/": "Debris removal, the sub-limit nobody reads (blog)"
+        "/blog/debris-removal-coverage-commercial-property/": "Debris removal, the sub-limit nobody reads (blog)",
+        "/commercial-property-insurance-fort-lauderdale/": "Commercial property insurance in Fort Lauderdale",
+        "/commercial-property-insurance-west-palm-beach/": "Commercial property insurance in West Palm Beach"
       },
       "insurer_requests": [
         {
@@ -585,7 +617,9 @@
       "related": [
         "commercial-property-insurance-florida",
         "homeowners-insurance-florida",
-        "flood-insurance-florida"
+        "flood-insurance-florida",
+        "/multifamily-hoa-insurance-broward-county/",
+        "/multifamily-hoa-insurance-palm-beach-county/"
       ],
       "insurer_requests": [
         {
@@ -642,9 +676,12 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 84 Dwelling Fire Application for one- to four-family homes, or the ACORD 125 and ACORD 140 for larger buildings; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-09",
       "agile_tag": "Habitational",
-      "related_labels": {}
+      "related_labels": {
+        "/multifamily-hoa-insurance-broward-county/": "Multifamily and HOA insurance in Broward County",
+        "/multifamily-hoa-insurance-palm-beach-county/": "Multifamily and HOA insurance in Palm Beach County"
+      }
     },
     {
       "slug": "contractor-insurance-florida",
@@ -700,10 +737,12 @@
         "builders-risk-insurance-florida",
         "inland-marine-insurance-florida",
         "surety-bonds-florida",
-        "/contractor-insurance-fort-lauderdale/"
+        "/contractor-insurance-fort-lauderdale/",
+        "/contractor-insurance-boca-raton/"
       ],
       "related_labels": {
-        "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale"
+        "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale",
+        "/contractor-insurance-boca-raton/": "Contractor insurance in Boca Raton"
       },
       "insurer_requests": [
         {
@@ -823,11 +862,15 @@
         "commercial-property-insurance-florida",
         "workers-compensation-insurance-florida",
         "/restaurant-insurance-boca-raton/",
-        "/restaurant-insurance-fort-lauderdale/"
+        "/restaurant-insurance-fort-lauderdale/",
+        "/restaurant-insurance-west-palm-beach/",
+        "/restaurant-insurance-delray-beach/"
       ],
       "related_labels": {
         "/restaurant-insurance-boca-raton/": "Restaurant insurance in Boca Raton",
-        "/restaurant-insurance-fort-lauderdale/": "Restaurant insurance in Fort Lauderdale"
+        "/restaurant-insurance-fort-lauderdale/": "Restaurant insurance in Fort Lauderdale",
+        "/restaurant-insurance-west-palm-beach/": "Restaurant insurance in West Palm Beach",
+        "/restaurant-insurance-delray-beach/": "Restaurant insurance in Delray Beach"
       },
       "insurer_requests": [
         {
