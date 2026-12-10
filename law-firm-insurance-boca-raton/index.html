@@ -30,9 +30,28 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201">
-<script defer src="/assets/js/site.js?v=20261101"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<script defer src="/assets/js/site.js?v=20261209"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alphageninsurance.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Law firm insurance in Boca Raton",
+      "item": "https://alphageninsurance.com/law-firm-insurance-boca-raton/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -73,6 +92,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <section>
   <div class="container article">
     <h1>Law firm insurance in Boca Raton</h1>
+    <p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" data-mcta="quote">Get a quote</a></p>
     <p class="lead">Law firm insurance in Boca Raton is bought in a different order from almost every other business&#8217;s. A restaurant insures the room. A contractor insures the work site. A firm&#8217;s exposure is the engagement itself &#8212; the deadline, the conflict, the advice &#8212; and almost all of it sits in files and email rather than in anything you could photograph.</p>
     <p>AlphaGen Insurance Agency works with small and mid-size professional practices across Palm Beach and Broward counties: solo practitioners, three-partner firms, and offices of a dozen with a paralegal team and a lease.</p>
 
@@ -94,6 +114,11 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <h2>How we work</h2>
     <p>Independent, so the quote is shopped rather than fulfilled: we approach the carriers appointed for professional lines in Florida and come back with the comparison, including what each form excludes rather than only what each one costs. For a firm already insured, the most useful first step is usually a read of the policy you have &#8212; the declarations page, the endorsement list and the exclusions &#8212; against the work the firm actually does now rather than the work it did when the policy was first written.</p>
     <p>Related reading: <a href="/blog/professional-liability-insurance-boca-raton/">professional liability insurance in Boca Raton</a> on the line itself, and <a href="/blog/cyber-insurance-small-business-florida-too-small-to-be-a-target/">cyber insurance for a small Florida business</a> on where the cyber half sits.</p>
+
+    <aside class="magnet" aria-label="Free download">
+      <p class="magnet-kicker">Free download</p>
+      <p><strong>The AlphaGen Commercial Insurance Ebook.</strong> Tell us a little about your business and the risk you want to insure, and we will send it to you. <a href="/commercial-insurance-quote/download-commercial-insurance-ebook/" data-cta="magnet_ebook">Get the free ebook &rarr;</a></p>
+    </aside>
 
     <h2 id="faq">Questions we hear</h2>
     <h3>Why does the retroactive date on a legal malpractice policy matter?</h3>
@@ -149,7 +174,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p>Tell us what the firm does, how many people are in it, and what you currently carry. We will tell you what we would want to look at first.</p>
 
 
-<form class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="Professional-Liability">
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="Professional-Liability">
   <input type="hidden" name="line" value="general-inquiry">
   <input type="hidden" name="risk" value="Law firm (Boca Raton)">
   <fieldset>
