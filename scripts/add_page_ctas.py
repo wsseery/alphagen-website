@@ -38,6 +38,13 @@ LOCAL = [
     # must have exactly one (content-rules).
     "commercial-property-insurance-boca-raton",
     "restaurant-insurance-fort-lauderdale",
+    # A5b (2026-12-09): same rule, strip only.
+    "restaurant-insurance-west-palm-beach",
+    "restaurant-insurance-delray-beach",
+    "contractor-insurance-boca-raton",
+    "commercial-property-insurance-fort-lauderdale",
+    "commercial-property-insurance-west-palm-beach",
+    "multifamily-hoa-insurance-palm-beach-county",
 ]
 # Which magnet goes where (Bill's W1 brief: relocation -> relocation pages,
 # cyber -> cyber pages/posts, ebook -> commercial pages). Risk pages get theirs
