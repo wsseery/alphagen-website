@@ -26,12 +26,10 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <meta name="twitter:description" content="Florida workers compensation requirements turn on employee count, and construction is counted differently from every other industry. What the statute says.">
 <meta name="twitter:image" content="https://alphageninsurance.com/assets/img/og-florida-workers-comp-requirements.jpg">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101">
-<script defer src="/assets/js/site.js?v=20261101"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<script defer src="/assets/js/site.js?v=20261209"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,6 +103,32 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alphageninsurance.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://alphageninsurance.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Florida Workers’ Compensation Requirements: Employees, Subcontractors, and the C",
+      "item": "https://alphageninsurance.com/blog/florida-workers-compensation-requirements-employees/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -145,7 +169,23 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container article">
     <p class="post-meta">Blog · October 2026</p>
     <h1>Florida Workers&#8217; Compensation Requirements: Employees, Subcontractors, and the Count That Triggers Coverage</h1>
+    <p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" data-mcta="quote">Get a quote</a></p>
     <p class="lead">A Fort Lauderdale drywall contractor hires his first helper on a Monday morning. By Florida law, something changed that afternoon. A Boca Raton accounting firm can hire three people and nothing changes at all. Florida workers compensation requirements for employees are not one threshold &mdash; they are three, and which one applies turns on what the state calls your industry, not on how big your payroll feels. Here is how the count actually works in Broward and Palm Beach County.</p>
+
+    <figure style="margin:1.5rem 0">
+      <video controls playsinline preload="none" poster="/assets/video/florida-workers-compensation-requirements-employees-poster.jpg" width="720" height="900" style="display:block;width:100%;max-width:400px;height:auto;margin:1.5rem auto;border-radius:8px">
+        <source src="/assets/video/florida-workers-compensation-requirements-employees.mp4" type="video/mp4">
+      </video>
+      <figcaption class="small" style="text-align:center;margin:0.5rem auto 0">Presenter is an AI-generated avatar.</figcaption>
+      <details style="max-width:400px;margin:0.75rem auto 0">
+        <summary>Video transcript</summary>
+        <p>Hired your first helper? In Florida construction, that's the threshold.</p>
+        <p>Most industries don't need workers' comp until the fourth employee. Construction needs it at one.</p>
+        <p>And "construction industry" is defined broadly: clearing, filling, excavation, substantial improvement to a structure or to the appearance of land. The label on the truck is not what decides it.</p>
+        <p>An officer exemption covers the officer. It does not cover a helper.</p>
+        <p>AlphaGen Insurance is an independent agency in Boca Raton. We'll review it with you.</p>
+      </details>
+    </figure>
 
     <h2>What actually happens &mdash; the scenario, specifically</h2>
     <p><em><strong>Illustrative example.</strong> The business, figures and timeline here are hypothetical, used to show how the rules apply. They are not statistics and not a real client.</em></p>
@@ -190,7 +230,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p>If you work across both counties, or you add and release crew with the season, that is worth a conversation before the next renewal rather than after it. Our <a href="/contractor-insurance-fort-lauderdale/">contractor insurance page for Fort Lauderdale</a> covers how trade accounts are usually structured here, and <a href="/blog/why-choose-independent-agent/">why an independent agent matters</a> explains how we shop a trade account across markets. Related: our <a href="/workers-compensation-insurance-quote/">Florida workers&#8217; compensation insurance quote</a> page. Wednesday&#8217;s post on <a href="/blog/commercial-umbrella-insurance-when-needed/">when a commercial umbrella is worth the extra layer</a> picks up where the contract requirements leave off.</p>
 
 
-<form class="ag-form" method="POST" action="/api/quote" novalidate>
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate>
   <input type="hidden" name="line" value="workers-comp">
   <fieldset>
     <legend class="visually-hidden">Request a workers’ compensation insurance quote</legend>
@@ -258,7 +298,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </div>
       </div>
       <div class="footer-col">
-        <h4>Get a Quote</h4>
+        <h2>Get a Quote</h2>
         <ul>
           <li><a href="/commercial-insurance-quote/">Commercial Property</a></li>
           <li><a href="/workers-compensation-insurance-quote/">Workers&#8217; Compensation</a></li>
@@ -270,12 +310,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/florida-relocation-insurance/">Florida Relocation Insurance</a></li>
           <li><a href="/relocation-and-insurance-guide/">Relocation &amp; Insurance Guide</a></li>
           <li><a href="/commercial-insurance-quote/download-commercial-insurance-ebook/">Commercial Insurance Ebook</a></li>
+          <li><a href="/title-agents/">For Title Agents</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
