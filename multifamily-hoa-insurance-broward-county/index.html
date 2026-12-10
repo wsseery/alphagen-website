@@ -28,9 +28,8 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261201">
-<script defer src="/assets/js/site.js?v=20261101"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<script defer src="/assets/js/site.js?v=20261209"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,6 +57,48 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     "closes": "17:00"
   },
   "description": "Florida-domiciled independent insurance agency specializing in complex and large-scale risks — commercial property, multifamily, homeowners, workers' compensation, and personal lines."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://alphageninsurance.com/multifamily-hoa-insurance-broward-county/#service",
+  "name": "Multifamily and HOA insurance in Broward County",
+  "serviceType": "Multifamily and HOA insurance",
+  "description": "Multifamily and HOA insurance in Broward County: property, general liability, equipment breakdown and directors and officers, read as one program.",
+  "url": "https://alphageninsurance.com/multifamily-hoa-insurance-broward-county/",
+  "provider": {
+    "@type": "InsuranceAgency",
+    "@id": "https://alphageninsurance.com/#organization",
+    "name": "AlphaGen Insurance Agency"
+  },
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Broward County, FL"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alphageninsurance.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Multifamily and HOA insurance in Broward County",
+      "item": "https://alphageninsurance.com/multifamily-hoa-insurance-broward-county/"
+    }
+  ]
 }
 </script>
 </head>
@@ -100,6 +141,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <section>
   <div class="container article">
     <h1>Multifamily and HOA insurance in Broward County</h1>
+    <p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" data-mcta="quote">Get a quote</a></p>
     <p class="lead">Apartment buildings, condominium associations and homeowner associations in Broward County do not buy insurance the way a storefront does. The building is the business. The most expensive components are mechanical. The people who pay for an uninsured loss are unit owners, by assessment, and they find out at a board meeting.</p>
     <p>We work with multifamily owners, management companies and association boards from Fort Lauderdale to Pompano Beach, Coral Springs, Plantation, Hollywood and Weston — reading the program as a whole rather than quoting one line at a time.</p>
 
@@ -119,10 +161,16 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p>AlphaGen Insurance Agency is an independent agency in Boca Raton working with commercial and habitational accounts across Broward and Palm Beach counties. Independent means we are not placing your building with one company because it is the only one we can reach.</p>
     <p>5550 Glades Road, Boca Raton · (561) 220-0402</p>
 
+    <aside class="magnet" aria-label="Free download">
+      <p class="magnet-kicker">Free download</p>
+      <p><strong>The AlphaGen Commercial Insurance Ebook.</strong> Tell us a little about your business and the risk you want to insure, and we will send it to you. <a href="/commercial-insurance-quote/download-commercial-insurance-ebook/" data-cta="magnet_ebook">Get the free ebook &rarr;</a></p>
+    </aside>
+
     <h2>Start a property quote for your building</h2>
     <p>Tell us about the building and we will come back with what we need to quote it properly — not a number pulled from nothing.</p>
 
-<form class="ag-form" method="POST" action="/api/quote" novalidate>
+
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate>
   <input type="hidden" name="line" value="commercial">
   <fieldset>
     <legend class="visually-hidden">Request a commercial property insurance quote</legend>

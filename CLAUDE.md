@@ -66,8 +66,16 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   lenders, bankers; first used on `/title-agents/`) gets `INS-Contact`, `INS-Role-Partner`,
   `INS-Src-Website`, `ins-web-partner` instead, plus `INS-Aud-Partner-<group>` and `INS-Line-<tag>`.
   It is never put on `ins-dial-list` and never triggers the client welcome campaign. Nothing in Agile
-  triggers on `ins-web-partner` yet. A page getting its first `.ag-form` also needs the Turnstile
-  `api.js` tag in `<head>` (copy it from `/contact/`), or the form cannot submit.
+  triggers on `ins-web-partner` yet. A page getting its first `.ag-form` also needs Turnstile, or the form cannot submit:
+  either the `api.js` tag in `<head>` (copy it from `/contact/`; right for forms near the top), or
+  nothing, in which case `site.js` loads it lazily when the form nears the screen or a field takes
+  focus (2026-12-09, W1 speed work: the home page, local pages, risk pages and blog posts with a form).
+- **Mobile call/quote (W1, 2026-12-09).** `site.js` adds a sticky Call + Get a quote bar below 768px
+  on every page except `/thank-you/`, `/secure-info/` and `/agency-technology-consulting/`; it hides
+  while a form is on screen. Local pages, risk pages and blog posts carry a `.cta-strip` under the H1
+  and the matching `.magnet` box, both from `scripts/add_page_ctas.py` (idempotent; `--check`). The
+  strip links to the page's `#quote` anchor and is deliberately not a counted CTA. Both fire
+  `click_call` / `click_quote` (with `cta_location`); tel: links still fire `phone_click` as well.
 - `redirects.csv` records the site's 301s, served by Cloudflare Redirect Rules on the
   alphageninsurance.com zone, not Bulk Redirects. Editing the file does not change Cloudflare.
   Each new row needs a matching rule added by hand: wildcard `https://alphageninsurance.com/<old-path>*`,
