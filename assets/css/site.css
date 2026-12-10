@@ -403,6 +403,7 @@ section, .band { padding: clamp(3rem, 6vw, 5rem) 0; }
 .ag-form input[type="text"],
 .ag-form input[type="email"],
 .ag-form input[type="tel"],
+.ag-form input[type="date"],
 .ag-form select,
 .ag-form textarea {
   width: 100%; padding: 0.7rem 0.85rem;
@@ -420,6 +421,12 @@ section, .band { padding: clamp(3rem, 6vw, 5rem) 0; }
   box-shadow: 0 0 0 3px rgba(44, 92, 122, 0.2);
 }
 .ag-form .ag-hint { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+/* Tick box beside its label (2026-12-09, the consent line on /partners/quote/) */
+.ag-form .ag-check { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+.ag-form .ag-check input { width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--teal); }
+.ag-form .ag-check label { font-weight: 400; }
+.ag-form .ag-check .ag-error { grid-column: 1 / -1; }
 
 /* Per-field error, only present when that field actually failed */
 .ag-form .ag-error { font-size: 0.82rem; font-weight: 600; color: #9B1C1C; margin: 0; }
