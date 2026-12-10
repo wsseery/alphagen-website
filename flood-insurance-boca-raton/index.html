@@ -26,11 +26,10 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <meta name="twitter:description" content="Boca Raton flood zones, the city’s CRS flood-insurance discount and NFIP vs private flood options, explained by AlphaGen (FL lic. G164863).">
 <meta name="twitter:image" content="https://alphageninsurance.com/assets/img/alphagen-og.png">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101">
-<script defer src="/assets/js/site.js?v=20261101"></script>
+<link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<script defer src="/assets/js/site.js?v=20261209"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -120,6 +119,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <section>
   <div class="container article">
     <h1>Flood Insurance in Boca Raton: Flood Zones, the City&#8217;s CRS Discount and Your Options</h1>
+    <p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" data-mcta="quote">Get a quote</a></p>
     <p class="lead">What the City of Boca Raton and FEMA publish about local flood zones, the City&#8217;s flood-insurance discount, and how a federal NFIP policy differs from a private flood policy, so you know which questions to ask before you buy.</p>
     <p class="small">More: <a href="/flood-insurance-florida/">private flood insurance across Florida</a>.</p>
     <p>AlphaGen Insurance Agency is an independent Boca Raton agency (FL lic. G164863).</p>
@@ -166,8 +166,49 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     </ul>
 
     <h2>Review flood alongside your homeowners quote</h2>
-    <p>We review flood together with wind and homeowners for homes in Palm Beach, Broward and Miami-Dade. Mention flood in the notes of your homeowners request.</p>
-    <p><a href="/florida-homeowners-quote/" class="btn btn-primary" data-cta="flood_boca_homeowners_quote">Start a Florida homeowners quote</a></p>
+    <p>We review flood together with wind and homeowners for homes in Palm Beach, Broward and Miami-Dade. Use the form below, and say in the notes if you also want a homeowners quote.</p>
+
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Personal" data-agile-line="Flood">
+  <input type="hidden" name="line" value="general-inquiry">
+  <input type="hidden" name="risk" value="Flood (Boca Raton)">
+  <fieldset>
+    <legend class="visually-hidden">Request an insurance quote</legend>
+
+    <div class="ag-field">
+      <label for="ag-flood-insurance-boca-raton-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-flood-insurance-boca-raton-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-flood-insurance-boca-raton-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-flood-insurance-boca-raton-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-flood-insurance-boca-raton-phone">Phone</label>
+      <input id="ag-flood-insurance-boca-raton-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-flood-insurance-boca-raton-notes">Anything else we should know?</label>
+      <textarea id="ag-flood-insurance-boca-raton-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">What the business does, current insurer, renewal date — whatever helps us quote accurately.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-flood-insurance-boca-raton-website">Leave this field empty</label>
+      <input id="ag-flood-insurance-boca-raton-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my quote</button>
+
+    <p class="ag-privacy">We use your details only to prepare your quote. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
     <p class="small"><strong>Nothing on this page describes what any specific policy will do.</strong> Coverage depends on eligibility, underwriting and the terms, conditions and exclusions of the policy actually issued to you.</p>
   </div>
 </section>
@@ -186,7 +227,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </div>
       </div>
       <div class="footer-col">
-        <h4>Get a Quote</h4>
+        <h2>Get a Quote</h2>
         <ul>
           <li><a href="/commercial-insurance-quote/">Commercial Property</a></li>
           <li><a href="/workers-compensation-insurance-quote/">Workers&#8217; Compensation</a></li>
@@ -198,12 +239,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/florida-relocation-insurance/">Florida Relocation Insurance</a></li>
           <li><a href="/relocation-and-insurance-guide/">Relocation &amp; Insurance Guide</a></li>
           <li><a href="/commercial-insurance-quote/download-commercial-insurance-ebook/">Commercial Insurance Ebook</a></li>
+          <li><a href="/title-agents/">For Title Agents</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>

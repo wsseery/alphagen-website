@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you/
+Disallow: /secure-info/
+# Cloudflare email-obfuscation links (/cdn-cgi/l/email-protection) 404 when crawled
+Disallow: /cdn-cgi/
+# Retired WordPress/WooCommerce endpoints (site left WordPress 2026-09-29)
+Disallow: /feed/
+Disallow: /*?wc-ajax=
 
 Sitemap: https://alphageninsurance.com/sitemap.xml
