@@ -26,12 +26,10 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 <meta name="twitter:description" content="Commercial umbrella insurance is needed when a contract demands limits you do not have, or when Florida's fault rules put your primary limit in play.">
 <meta name="twitter:image" content="https://alphageninsurance.com/assets/img/og-commercial-umbrella-when-needed.jpg">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261101">
-<script defer src="/assets/js/site.js?v=20261101"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=20261209">
+<script defer src="/assets/js/site.js?v=20261209"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,6 +103,32 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://alphageninsurance.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://alphageninsurance.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Commercial Umbrella Insurance: When the Extra Layer Is Actually Needed",
+      "item": "https://alphageninsurance.com/blog/commercial-umbrella-insurance-when-needed/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header" id="site-header">
@@ -145,8 +169,24 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container article">
     <p class="post-meta">Blog · October 2026</p>
     <h1>Commercial Umbrella Insurance: When the Extra Layer Is Actually Needed</h1>
+    <p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" data-mcta="quote">Get a quote</a></p>
     <p class="lead">A Broward County electrical contractor wins a shot at a hotel renovation and the general contractor&#8217;s insurance exhibit asks for $5 million. He has $1 million per occurrence and $2 million aggregate. Commercial umbrella insurance is needed here for a reason that has nothing to do with how risky his work is &mdash; the contract decided it. That is the most common trigger, and it is worth separating from the other one, which is quieter and matters more.</p>
     <p><em><strong>Illustrative example.</strong> The businesses in this post, and the figures and timelines that describe them, are hypothetical, used to show how the rules apply. They are not statistics and not real clients. Statute figures are cited to their source.</em></p>
+
+    <figure style="margin:1.5rem 0">
+      <video controls playsinline preload="none" poster="/assets/video/commercial-umbrella-insurance-when-needed-poster.jpg" width="720" height="900" style="display:block;width:100%;max-width:400px;height:auto;margin:1.5rem auto;border-radius:8px">
+        <source src="/assets/video/commercial-umbrella-insurance-when-needed.mp4" type="video/mp4">
+      </video>
+      <figcaption class="small" style="text-align:center;margin:0.5rem auto 0">Presenter is an AI-generated avatar.</figcaption>
+      <details style="max-width:400px;margin:0.75rem auto 0">
+        <summary>Video transcript</summary>
+        <p>An umbrella policy is not a broader policy. It is a higher one, and only over the policies listed on it.</p>
+        <p>That list has a name: the schedule of underlying insurance. It's the document to read, not the declarations page.</p>
+        <p>Two things owners find out late. A line that isn't scheduled isn't underneath the umbrella. Professional liability and cyber usually aren't.</p>
+        <p>And if a renewal moved an underlying limit below what the schedule requires, you may now be out of step with your own umbrella.</p>
+        <p>When did you last read your schedule of underlying insurance? AlphaGen Insurance is an independent agency in Boca Raton. We'll review it with you.</p>
+      </details>
+    </figure>
 
     <h2>What actually happens &mdash; the scenario, specifically</h2>
     <p>Two different owners buy an umbrella in the same month for two different reasons.</p>
@@ -186,7 +226,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
 
     <p><strong>Have a contract asking for a limit you do not carry? Send us the exhibit and we will read it.</strong></p>
 
-<form class="ag-form" method="POST" action="/api/quote" novalidate>
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate>
   <input type="hidden" name="line" value="general-inquiry">
   <fieldset>
     <legend class="visually-hidden">Send AlphaGen Insurance a message</legend>
@@ -260,7 +300,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </div>
       </div>
       <div class="footer-col">
-        <h4>Get a Quote</h4>
+        <h2>Get a Quote</h2>
         <ul>
           <li><a href="/commercial-insurance-quote/">Commercial Property</a></li>
           <li><a href="/workers-compensation-insurance-quote/">Workers&#8217; Compensation</a></li>
@@ -272,12 +312,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul>
           <li><a href="/about-us/">About Us</a></li>
           <li><a href="/florida-relocation-insurance/">Florida Relocation Insurance</a></li>
           <li><a href="/relocation-and-insurance-guide/">Relocation &amp; Insurance Guide</a></li>
           <li><a href="/commercial-insurance-quote/download-commercial-insurance-ebook/">Commercial Insurance Ebook</a></li>
+          <li><a href="/title-agents/">For Title Agents</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
