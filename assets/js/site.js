@@ -20,6 +20,65 @@
     else document.addEventListener('DOMContentLoaded', fn);
   }
 
+  // ── Sticky mobile bar (W1, 2026-12-09) ────────────────────────────────
+  // "Call" dials the agency; "Get a quote" goes to this page's own quote form
+  // (#quote, set by scripts/add_page_ctas.py), else to the page's own quote
+  // link, else /get-a-quote/. CSS shows it below 768px only, and it slides away
+  // while any quote form is on screen so it never covers a form or its submit
+  // button. The site has no cookie banner for it to collide with.
+  var NO_BAR = /^\/(thank-you|secure-info|agency-technology-consulting)\//;
+  var NOT_QUOTE_LINES = { 'commercial-ebook': 1, 'relocation-guide': 1 };
+  var QUOTE_OVERRIDE = {
+    '/cyber-risk-assessment/': '/cyber-insurance-quote/',
+    '/title-agents/': '/florida-homeowners-quote/'
+  };
+  var QUOTE_PATH = /^\/(?:[a-z0-9-]+-quote|general-inquiry)\//;
+
+  function quoteHref() {
+    if (QUOTE_OVERRIDE[location.pathname]) return QUOTE_OVERRIDE[location.pathname];
+    var forms = document.querySelectorAll('form.ag-form:not([data-ag-secure])');
+    for (var i = 0; i < forms.length; i++) {
+      var line = forms[i].querySelector('input[name="line"]');
+      if (line && NOT_QUOTE_LINES[line.value]) continue;
+      var anchor = document.getElementById('quote');
+      if (anchor && (anchor === forms[i] || anchor.compareDocumentPosition(forms[i]) & 4)) return '#quote';
+      if (!forms[i].id) forms[i].id = 'quote-form';
+      return '#' + forms[i].id;
+    }
+    // Link-only blog posts: #quote is the closing CTA paragraph; go straight to its quote page.
+    var q = document.getElementById('quote');
+    var link = q && q.querySelector('a[href]');
+    if (link && QUOTE_PATH.test(link.getAttribute('href'))) return link.getAttribute('href');
+    return '/get-a-quote/';
+  }
+
+  function buildMobileBar() {
+    if (NO_BAR.test(location.pathname) || document.querySelector('.mcta')) return;
+    var phone = document.querySelector('.site-header a[href^="tel:"]');
+    var tel = phone ? phone.getAttribute('href') : 'tel:5612200402';
+    var bar = document.createElement('div');
+    bar.className = 'mcta';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Call or get a quote');
+    bar.innerHTML =
+      '<a class="mcta-call" href="' + tel + '" data-label="sticky_bar" data-mcta="call">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>' +
+      '<a class="mcta-quote" href="' + quoteHref() + '" data-mcta="quote">Get a quote</a>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mcta');
+
+    var forms = document.querySelectorAll('form.ag-form');
+    if (!forms.length || !('IntersectionObserver' in window)) return;
+    var onScreen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
+      });
+      bar.classList.toggle('is-hidden', onScreen.size > 0);
+    });
+    Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
+  }
+
   ready(function () {
     // Header scroll shadow
     var header = document.getElementById('site-header');
@@ -53,6 +112,22 @@
         });
       });
     }
+
+    // Sticky Call + Get a quote bar for phones (W1, 2026-12-09). Built here, before
+    // the tel:/data-mcta bindings below, so its links are tracked like every other.
+    buildMobileBar();
+
+    // click_call / click_quote: the sticky bar and the strip under the H1.
+    document.querySelectorAll('[data-mcta]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var kind = a.getAttribute('data-mcta');
+        track(kind === 'call' ? 'click_call' : 'click_quote', {
+          cta_location: a.closest('.mcta') ? 'sticky_bar' : 'under_h1',
+          destination: a.getAttribute('href') || '',
+          page_path: location.pathname
+        });
+      });
+    });
 
     // tel: clicks
     document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
@@ -344,6 +419,44 @@
         try { window.turnstile.reset(widget); } catch (e) { /* not fatal */ }
       }
     }
+  });
+})();
+
+/* ── Lazy Turnstile (W1, 2026-12-09, home page speed) ───────────────────
+   A page whose form sits far below the fold may leave the Turnstile api.js tag
+   out of <head>; this loads it when a form comes within 800px of the screen, or
+   the moment any form field takes focus. Pages that keep the <head> tag (every
+   page but the home page, today) are untouched. The submit handler above already
+   waits up to 8 s for the token, so a fast submitter is never refused for it. */
+(function () {
+  'use strict';
+  var SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    var widgets = document.querySelectorAll('.cf-turnstile');
+    if (!widgets.length || document.querySelector('script[src^="' + SRC + '"]')) return;
+    var loaded = false;
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.src = SRC;
+      s.async = true;
+      document.head.appendChild(s);
+    }
+    document.addEventListener('focusin', function (e) {
+      if (e.target && e.target.closest && e.target.closest('form.ag-form')) load();
+    });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    Array.prototype.forEach.call(widgets, function (w) { io.observe(w.closest('form') || w); });
   });
 })();
 
