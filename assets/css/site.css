@@ -403,6 +403,7 @@ section, .band { padding: clamp(3rem, 6vw, 5rem) 0; }
 .ag-form input[type="text"],
 .ag-form input[type="email"],
 .ag-form input[type="tel"],
+.ag-form input[type="date"],
 .ag-form select,
 .ag-form textarea {
   width: 100%; padding: 0.7rem 0.85rem;
@@ -420,6 +421,12 @@ section, .band { padding: clamp(3rem, 6vw, 5rem) 0; }
   box-shadow: 0 0 0 3px rgba(44, 92, 122, 0.2);
 }
 .ag-form .ag-hint { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+/* Tick box beside its label (2026-12-09, the consent line on /partners/quote/) */
+.ag-form .ag-check { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+.ag-form .ag-check input { width: 1.15rem; height: 1.15rem; margin: 0.15rem 0 0; accent-color: var(--teal); }
+.ag-form .ag-check label { font-weight: 400; }
+.ag-form .ag-check .ag-error { grid-column: 1 / -1; }
 
 /* Per-field error, only present when that field actually failed */
 .ag-form .ag-error { font-size: 0.82rem; font-weight: 600; color: #9B1C1C; margin: 0; }
@@ -535,3 +542,61 @@ a.card:hover h3 { text-decoration: underline; }
 .pricing-box { margin: 1rem 0 1.5rem; }
 .pricing-box ul { margin-bottom: 0.75rem; }
 .pricing-caveat { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0; }
+
+/* ── Call + quote in the first mobile screen (W1, 2026-12-09) ───────
+   .cta-strip  sits directly under the H1 on the local pages, risk pages and
+               blog posts (scripts/add_page_ctas.py). Plain links, not .btn,
+               so the content-rules CTA count is unchanged.
+   .magnet     the ebook / relocation guide / cyber check, inside the body copy.
+   .mcta       the sticky Call + Get a quote bar, phones only (< 768px). Built
+               by site.js; it slides away while a quote form is on screen, so it
+               never covers a form or its submit button. */
+.cta-strip { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
+.cta-strip a {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 1 8rem; min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2;
+  text-decoration: none; border: 2px solid var(--navy);
+  transition: background var(--transition), color var(--transition);
+}
+.cta-strip a.cta-strip-quote { background: var(--navy); color: var(--on-navy); }
+.cta-strip a.cta-strip-quote:hover { background: var(--navy-deep); color: var(--on-navy); border-color: var(--navy-deep); }
+.cta-strip a.cta-strip-call { background: #ffffff; color: var(--navy); }
+.cta-strip a.cta-strip-call:hover { background: var(--surface-2); color: var(--navy-deep); }
+@media (min-width: 768px) { .cta-strip a { flex: 0 0 auto; } }
+
+.magnet {
+  background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--navy);
+  border-radius: var(--radius); padding: 1.1rem 1.35rem; margin: 2rem 0;
+}
+.magnet p { color: var(--text); margin-bottom: 0; }
+.magnet .magnet-kicker {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold-deep); margin-bottom: 0.35rem;
+}
+.magnet a { color: var(--link); font-weight: 600; white-space: nowrap; }
+.magnet a:hover { color: var(--link-hover); }
+
+.mcta { display: none; }
+@media (max-width: 767.98px) {
+  .mcta {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(19, 63, 107, 0.10);
+    transition: transform var(--transition), visibility var(--transition);
+  }
+  .mcta.is-hidden { transform: translateY(110%); visibility: hidden; }
+  .mcta a {
+    display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+    min-height: 48px; border-radius: 8px; border: 2px solid var(--navy);
+    font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.2;
+    text-decoration: none;
+  }
+  .mcta a.mcta-call { background: #ffffff; color: var(--navy); }
+  .mcta a.mcta-quote { background: var(--navy); color: var(--on-navy); }
+  .mcta svg { width: 18px; height: 18px; flex: none; }
+  body.has-mcta { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .mcta, .cta-strip { display: none !important; } }
