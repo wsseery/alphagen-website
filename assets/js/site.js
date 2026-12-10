@@ -26,7 +26,7 @@
   // link, else /get-a-quote/. CSS shows it below 768px only, and it slides away
   // while any quote form is on screen so it never covers a form or its submit
   // button. The site has no cookie banner for it to collide with.
-  var NO_BAR = /^\/(thank-you|secure-info|agency-technology-consulting)\//;
+  var NO_BAR = /^\/(thank-you|secure-info|agency-technology-consulting|partners\/quote\/thank-you)\//;
   var NOT_QUOTE_LINES = { 'commercial-ebook': 1, 'relocation-guide': 1 };
   var QUOTE_OVERRIDE = {
     '/cyber-risk-assessment/': '/cyber-insurance-quote/',
@@ -226,6 +226,22 @@
       var data = new FormData(form);
       data.append('page', location.pathname);
 
+      // Fields marked data-ag-note="Label" (2026-12-09, /partners/quote/) are not
+      // Worker fields, so each rides in notes as "Label: value", in form order. A
+      // checkbox contributes its data-ag-note-yes text (or "Yes") when ticked.
+      var extra = [];
+      Array.prototype.forEach.call(form.querySelectorAll('[data-ag-note]'), function (el) {
+        data.delete(el.name);
+        var v = el.type === 'checkbox'
+          ? (el.checked ? (el.getAttribute('data-ag-note-yes') || 'Yes') : '')
+          : (el.value || '').trim();
+        if (v) extra.push(el.getAttribute('data-ag-note') + ': ' + v);
+      });
+      if (extra.length) {
+        var n5 = (data.get('notes') || '').toString().trim();
+        data.set('notes', extra.join('\n') + (n5 ? '\n\n' + n5 : ''));
+      }
+
       // The Worker stores only name/company/email/phone/notes/page, so the
       // general-inquiry line dropdown rides inside notes instead of being dropped.
       var interest = form.querySelector('select[name="interest"]');
@@ -284,7 +300,11 @@
               window.agTrack('generate_lead', params);
             }
             if (typeof window.agAgile === 'function') window.agAgile(form, data);
-            var to = body.redirect || ('/thank-you/?line=' + encodeURIComponent(line));
+            // A form may name its own thank-you page (data-ag-thanks, a same-site
+            // path). Without JavaScript the Worker's /thank-you/ still applies.
+            var own = form.getAttribute('data-ag-thanks') || '';
+            var to = (/^\/[a-z0-9\/-]*$/.test(own) && own) || body.redirect ||
+              ('/thank-you/?line=' + encodeURIComponent(line));
             to += (to.indexOf('?') === -1 ? '?' : '&') + 'src=ag';
             // Give the analytics beacon a moment before navigating.
             setTimeout(function () { location.href = to; }, 250);
@@ -364,7 +384,8 @@
     function checkFields(form) {
       var errors = {};
       form.querySelectorAll('[required]').forEach(function (el) {
-        if (!el.value.trim()) errors[el.name] = 'Required.';
+        // A checkbox always has a value; what matters is whether it is ticked.
+        if (el.type === 'checkbox' ? !el.checked : !el.value.trim()) errors[el.name] = 'Required.';
       });
       var email = form.querySelector('[name="email"]');
       if (email && email.value.trim() && !EMAIL_RE.test(email.value.trim())) {
