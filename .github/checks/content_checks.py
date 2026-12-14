@@ -154,6 +154,8 @@ def rules(base, body):
         if kind not in ("blog-post", "page", "blog-index"):
             continue
         head = head_text(path) or ""
+        if S.is_redirect_stub(head):
+            continue
         main = S.split_main(head)[0]
         new = status == "A"
 
