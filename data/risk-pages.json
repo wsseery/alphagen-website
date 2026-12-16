@@ -26,12 +26,52 @@
         "Restaurant insurance in Boca Raton"
       ],
       [
+        "/law-firm-insurance-boca-raton/",
+        "Law firm insurance in Boca Raton"
+      ],
+      [
         "/contractor-insurance-fort-lauderdale/",
         "Contractor insurance in Fort Lauderdale"
       ],
       [
         "/flood-insurance-boca-raton/",
         "Flood insurance in Boca Raton"
+      ],
+      [
+        "/commercial-property-insurance-boca-raton/",
+        "Commercial property insurance in Boca Raton"
+      ],
+      [
+        "/restaurant-insurance-fort-lauderdale/",
+        "Restaurant insurance in Fort Lauderdale"
+      ],
+      [
+        "/restaurant-insurance-west-palm-beach/",
+        "Restaurant insurance in West Palm Beach"
+      ],
+      [
+        "/restaurant-insurance-delray-beach/",
+        "Restaurant insurance in Delray Beach"
+      ],
+      [
+        "/contractor-insurance-boca-raton/",
+        "Contractor insurance in Boca Raton"
+      ],
+      [
+        "/commercial-property-insurance-fort-lauderdale/",
+        "Commercial property insurance in Fort Lauderdale"
+      ],
+      [
+        "/commercial-property-insurance-west-palm-beach/",
+        "Commercial property insurance in West Palm Beach"
+      ],
+      [
+        "/multifamily-hoa-insurance-broward-county/",
+        "Multifamily and HOA insurance in Broward County"
+      ],
+      [
+        "/multifamily-hoa-insurance-palm-beach-county/",
+        "Multifamily and HOA insurance in Palm Beach County"
       ]
     ],
     "faqs": [
@@ -56,7 +96,7 @@
         "a_plain": "Only after an insurer has seen your details. Each page explains what drives the price for that line, but the premium itself depends on your own business or property."
       }
     ],
-    "last_reviewed": "2026-10-31"
+    "last_reviewed": "2026-12-09"
   },
   "pages": [
     {
@@ -462,10 +502,16 @@
         "business-owners-policy-insurance-florida",
         "landlord-insurance-florida",
         "builders-risk-insurance-florida",
+        "/commercial-property-insurance-boca-raton/",
+        "/commercial-property-insurance-fort-lauderdale/",
+        "/commercial-property-insurance-west-palm-beach/",
         "/blog/debris-removal-coverage-commercial-property/"
       ],
       "related_labels": {
-        "/blog/debris-removal-coverage-commercial-property/": "Debris removal, the sub-limit nobody reads (blog)"
+        "/commercial-property-insurance-boca-raton/": "Commercial property insurance in Boca Raton",
+        "/blog/debris-removal-coverage-commercial-property/": "Debris removal, the sub-limit nobody reads (blog)",
+        "/commercial-property-insurance-fort-lauderdale/": "Commercial property insurance in Fort Lauderdale",
+        "/commercial-property-insurance-west-palm-beach/": "Commercial property insurance in West Palm Beach"
       },
       "insurer_requests": [
         {
@@ -522,7 +568,7 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 140 Property Section, with an ACORD 139 Statement of Values for several locations; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-09",
       "agile_tag": "Commercial-Property"
     },
     {
@@ -571,7 +617,9 @@
       "related": [
         "commercial-property-insurance-florida",
         "homeowners-insurance-florida",
-        "flood-insurance-florida"
+        "flood-insurance-florida",
+        "/multifamily-hoa-insurance-broward-county/",
+        "/multifamily-hoa-insurance-palm-beach-county/"
       ],
       "insurer_requests": [
         {
@@ -628,9 +676,12 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 84 Dwelling Fire Application for one- to four-family homes, or the ACORD 125 and ACORD 140 for larger buildings; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-09",
       "agile_tag": "Habitational",
-      "related_labels": {}
+      "related_labels": {
+        "/multifamily-hoa-insurance-broward-county/": "Multifamily and HOA insurance in Broward County",
+        "/multifamily-hoa-insurance-palm-beach-county/": "Multifamily and HOA insurance in Palm Beach County"
+      }
     },
     {
       "slug": "contractor-insurance-florida",
@@ -673,6 +724,11 @@
           "q": "How much does contractor insurance cost in Florida?",
           "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business.",
           "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business."
+        },
+        {
+          "q": "Do you insure contractors in Fort Lauderdale and Broward County?",
+          "a": "Yes. We are based in Boca Raton and quote Florida contractors statewide, subject to each insurer's appetite. Our page on <a href=\"/contractor-insurance-fort-lauderdale/\">contractor insurance in Fort Lauderdale</a> covers what Broward general contractors and owners usually ask a trade contractor to show before work starts.",
+          "a_plain": "Yes. We are based in Boca Raton and quote Florida contractors statewide, subject to each insurer's appetite. Our Fort Lauderdale contractor page covers what Broward general contractors and owners usually ask a trade contractor to show before work starts."
         }
       ],
       "related": [
@@ -681,10 +737,12 @@
         "builders-risk-insurance-florida",
         "inland-marine-insurance-florida",
         "surety-bonds-florida",
-        "/contractor-insurance-fort-lauderdale/"
+        "/contractor-insurance-fort-lauderdale/",
+        "/contractor-insurance-boca-raton/"
       ],
       "related_labels": {
-        "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale"
+        "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale",
+        "/contractor-insurance-boca-raton/": "Contractor insurance in Boca Raton"
       },
       "insurer_requests": [
         {
@@ -747,7 +805,7 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application, ACORD 126 Commercial General Liability Section and, for workers' compensation, the ACORD 130 FL; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-09",
       "agile_tag": "Contractors"
     },
     {
@@ -756,7 +814,8 @@
       "line": "general-liability",
       "risk_label": "Restaurants",
       "h1": "Restaurant insurance in Florida",
-      "title": "Florida Restaurant Insurance: Liability, Liquor, Property",
+      "h1_display": "Restaurant insurance in Florida, from Miami to Orlando",
+      "title": "Florida Restaurant Insurance: Miami, Orlando & Statewide",
       "description": "How a Florida restaurant's insurance fits together, from Miami to Orlando: general liability, liquor liability, property, spoilage and workers' comp.",
       "card_title": "Restaurants",
       "card_text": "Liability, liquor, property and spoilage questions for food and drink businesses.",
@@ -791,16 +850,27 @@
           "q": "How much does restaurant insurance cost in Florida?",
           "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business.",
           "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business."
+        },
+        {
+          "q": "Do you insure restaurants in Miami, Orlando and Fort Lauderdale?",
+          "a": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for <a href=\"/restaurant-insurance-boca-raton/\">Boca Raton</a> and <a href=\"/restaurant-insurance-fort-lauderdale/\">Fort Lauderdale and Broward County</a>.",
+          "a_plain": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for Boca Raton and for Fort Lauderdale and Broward County."
         }
       ],
       "related": [
         "general-liability-insurance-florida",
         "commercial-property-insurance-florida",
         "workers-compensation-insurance-florida",
-        "/restaurant-insurance-boca-raton/"
+        "/restaurant-insurance-boca-raton/",
+        "/restaurant-insurance-fort-lauderdale/",
+        "/restaurant-insurance-west-palm-beach/",
+        "/restaurant-insurance-delray-beach/"
       ],
       "related_labels": {
-        "/restaurant-insurance-boca-raton/": "Restaurant insurance in Boca Raton"
+        "/restaurant-insurance-boca-raton/": "Restaurant insurance in Boca Raton",
+        "/restaurant-insurance-fort-lauderdale/": "Restaurant insurance in Fort Lauderdale",
+        "/restaurant-insurance-west-palm-beach/": "Restaurant insurance in West Palm Beach",
+        "/restaurant-insurance-delray-beach/": "Restaurant insurance in Delray Beach"
       },
       "insurer_requests": [
         {
@@ -881,7 +951,7 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 and ACORD 140 sections (or the ACORD 160 for a business owner's policy) and the ACORD 803 Liquor Liability Section; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-09",
       "agile_tag": "Restaurants"
     },
     {

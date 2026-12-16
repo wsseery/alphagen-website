@@ -32,7 +32,7 @@ HOME = ROOT / "index.html"
 SITE = "https://alphageninsurance.com"
 HUB_SLUG = "insurance"
 SITEMAP_START, SITEMAP_END = "<!-- RISK:START -->", "<!-- RISK:END -->"
-ASSET_VERSION = "20261101"
+ASSET_VERSION = "20261209"
 NAV_LABEL = "Coverage"
 
 GROUPS = [("commercial", "Business insurance"), ("personal", "Home and personal insurance")]
@@ -41,6 +41,54 @@ BANNED_PRICE_WORDS = re.compile(
 DOLLAR_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|K|million|billion))?")
 
 e = html.escape
+
+# --- W1 (2026-12-09): call/quote strip under the H1 and lead-magnet boxes --------
+# Also applied to the hand-built local pages and blog posts by scripts/add_page_ctas.py.
+# Neither block counts as a CTA for .github/checks/sitelib.py ctas(): no .btn class,
+# no data-cta on the strip, and its quote link is the in-page #quote anchor.
+CTA_STRIP = ('<p class="cta-strip"><a href="tel:5612200402" class="cta-strip-call" data-label="under_h1" '
+             'data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" '
+             'data-mcta="quote">Get a quote</a></p>')
+MAGNETS = {
+    "ebook": ('<aside class="magnet" aria-label="Free download">\n'
+              '  <p class="magnet-kicker">Free download</p>\n'
+              '  <p><strong>The AlphaGen Commercial Insurance Ebook.</strong> Tell us a little about your '
+              'business and the risk you want to insure, and we will send it to you. '
+              '<a href="/commercial-insurance-quote/download-commercial-insurance-ebook/" '
+              'data-cta="magnet_ebook">Get the free ebook &rarr;</a></p>\n'
+              '</aside>'),
+    "relocation": ('<aside class="magnet" aria-label="Free guide">\n'
+                   '  <p class="magnet-kicker">Moving to Florida?</p>\n'
+                   '  <p><strong>The Relocation and Insurance Guide.</strong> We help businesses and owners '
+                   'relocate and get insurance quickly and easily. '
+                   '<a href="/relocation-and-insurance-guide/" data-cta="magnet_relocation_guide">'
+                   'Request the free guide &rarr;</a></p>\n'
+                   '</aside>'),
+    "cyber": ('<aside class="magnet" aria-label="Free cyber insurance readiness check">\n'
+              '  <p class="magnet-kicker">Free readiness check</p>\n'
+              '  <p><strong>Find the gaps before an underwriter does.</strong> Answer the security questions '
+              'cyber insurers ask and see your readiness score straight away, with a fix-first list in '
+              'plain English. <a href="/cyber-risk-assessment/" data-cta="magnet_cyber_check">'
+              'Take the free check &rarr;</a></p>\n'
+              '</aside>'),
+}
+
+
+def magnet_for(page):
+    """Which lead magnet a risk page shows (W1 brief: cyber -> cyber pages,
+    ebook -> commercial pages, relocation guide -> home and condo pages)."""
+    if page["line"] == "cyber" or page["slug"].startswith("cyber-"):
+        return "cyber"
+    if page["slug"] in ("homeowners-insurance-florida", "condo-insurance-florida"):
+        return "relocation"
+    if page["group"] == "commercial":
+        return "ebook"
+    return None
+
+
+def magnet_html(page, indent="    "):
+    kind = magnet_for(page)
+    return (indent + MAGNETS[kind].replace("\n", "\n" + indent) + "\n\n") if kind else ""
 
 
 # --- shared site chrome, read from index.html --------------------------------
@@ -114,12 +162,10 @@ def head(page, parts, extra_jsonld):
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{e(og)}">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libre-baskerville-latin-b1bcbff3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={ASSET_VERSION}">
 <script defer src="/assets/js/site.js?v={ASSET_VERSION}"></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {parts['agency']}
 {extra_jsonld}
 </head>
@@ -272,7 +318,8 @@ def risk_page(page, cfg, by_slug, parts):
 <section>
   <div class="container article">
     <p class="small"><a href="/">Home</a> &rsaquo; <a href="/{HUB_SLUG}/">{NAV_LABEL}</a> &rsaquo; {e(page['h1'])}</p>
-    <h1>{e(page['h1'])}</h1>
+    <h1>{e(page.get('h1_display', page['h1']))}</h1>
+    {CTA_STRIP}
     <p class="lead">{page['intro']}</p>
     <p>{cfg['agency_line']}</p>
 
@@ -289,7 +336,7 @@ def risk_page(page, cfg, by_slug, parts):
 
 {pricing_section(page, cfg)}
 
-{faq_section(page)}
+{magnet_html(page)}{faq_section(page)}
 
 {related_section(page, by_slug)}
 
@@ -357,7 +404,6 @@ def not_found_page(parts):
             "description": "That page has moved or no longer exists. Browse the coverage AlphaGen places in Florida or send us a question."}
     h = head(page, parts, "").replace('<link rel="canonical" href="https://alphageninsurance.com/404/">\n', "")
     h = h.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">')
-    h = h.replace('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n', "")
     h = re.sub(r'<meta property="og:url"[^>]*>\n', "", h)
     body = f"""
 <main id="main">
@@ -437,7 +483,7 @@ def validate(data, built):
             errs.append(f"{p['slug']}: title {len(p['title'])} chars > 60")
         if len(p["description"]) > 155:
             errs.append(f"{p['slug']}: description {len(p['description'])} chars > 155")
-        for field in ("title", "description", "h1"):
+        for field in ("title", "description", "h1", "h1_display"):
             if DOLLAR_RE.search(p.get(field, "")) or "%" in p.get(field, ""):
                 errs.append(f"{p['slug']}: a price or rate in {field}")
     for p in data["pages"]:
