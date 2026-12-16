@@ -72,7 +72,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container center">
     <span class="eyebrow">Secure information</span>
     <h1>Send Us Your Details Securely</h1>
-    <p class="lead">Use this page only when Bill has asked you for it. It collects the details carriers need to finalize your policy, such as driver&#8217;s licence numbers and documents.</p>
+    <p class="lead">Use this page only when Bill has asked you for it. It collects the details carriers need to finalize your policy, such as driver&#8217;s license numbers and documents.</p>
   </div>
 </section>
 
@@ -80,7 +80,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
   <div class="container">
     <div class="section-head">
       <h2>How this page protects your information</h2>
-      <p>Driver&#8217;s licence numbers, your notes and any files you attach are encrypted in your own browser before anything is sent.
+      <p>Driver&#8217;s license numbers, your notes and any files you attach are encrypted in your own browser before anything is sent.
         Only scrambled text reaches our server, and only AlphaGen Insurance Agency holds the key that unlocks it.
         We use these details only to quote and place your insurance, and we delete the submission from our system
         30 days after you send it.</p>
@@ -159,13 +159,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       <input type="text" data-k="name" maxlength="120" autocomplete="off" autocapitalize="words">
     </div>
     <div class="ag-field">
-      <label>Driver&#8217;s licence number<span class="ag-req" aria-hidden="true">*</span></label>
+      <label>Driver&#8217;s license number<span class="ag-req" aria-hidden="true">*</span></label>
       <input type="text" data-k="licence" maxlength="24" autocomplete="off" spellcheck="false" autocapitalize="characters">
-      <p class="ag-hint">Florida licence numbers are one letter followed by 12 digits.<span class="ag-photo-hint" hidden>
-        Rather send a photo of the licence? Leave this blank and attach it under Documents.</span></p>
+      <p class="ag-hint">Florida license numbers are one letter followed by 12 digits.<span class="ag-photo-hint" hidden>
+        Rather send a photo of the license? Leave this blank and attach it under Documents.</span></p>
     </div>
     <div class="ag-field">
-      <label>Licence state</label>
+      <label>License state</label>
       <input type="text" data-k="state" maxlength="2" value="FL" autocomplete="off" autocapitalize="characters">
     </div>
   </div>
@@ -431,13 +431,13 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       if (!/^[A-Z]{2}$/.test(d.state)) { fieldError(get('state'), 'Use the two-letter state code, for example FL.'); ok = false; }
       if (!d.licence) {
         if (hasFiles) { d.licence_photo = true; }  // the visitor chose to attach a photo instead
-        else { fieldError(get('licence'), filesEnabled ? 'Please enter the licence number, or attach a photo of the licence under Documents.' : 'Please enter the licence number.'); ok = false; }
+        else { fieldError(get('licence'), filesEnabled ? 'Please enter the license number, or attach a photo of the license under Documents.' : 'Please enter the license number.'); ok = false; }
       } else if (d.state === 'FL') {
         var flat = d.licence.replace(/[\s-]/g, '');
-        if (!/^[A-Z]\d{12}$/.test(flat)) { fieldError(get('licence'), 'Florida licence numbers are one letter followed by 12 digits. Please check this one.'); ok = false; }
+        if (!/^[A-Z]\d{12}$/.test(flat)) { fieldError(get('licence'), 'Florida license numbers are one letter followed by 12 digits. Please check this one.'); ok = false; }
         else d.licence = flat;
       } else if (!/^[A-Z0-9][A-Z0-9 -]{3,22}$/.test(d.licence)) {
-        fieldError(get('licence'), 'Please check this licence number.'); ok = false;
+        fieldError(get('licence'), 'Please check this license number.'); ok = false;
       }
       drivers.push(d);
     });
@@ -533,7 +533,7 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
       submit.textContent = 'Encrypting…';
       return seal(payload, prepared);
     }).then(function (sealed) {
-      // The licence numbers and files leave this function only in encrypted form.
+      // The license numbers and files leave this function only in encrypted form.
       var data = new FormData();
       data.append('name', document.getElementById('ag-secure-name').value.trim());
       data.append('email', document.getElementById('ag-secure-email').value.trim());
