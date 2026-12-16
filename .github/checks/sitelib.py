@@ -64,6 +64,20 @@ def page_kind(path):
     return None
 
 
+# A redirect stub (go-links, truncated shared links): noindex, an instant
+# meta refresh to this site, no <main> and an empty <body>. Nothing on it is
+# visible, so the page rules (one CTA, disclaimer, licence) do not apply.
+STUB_NOINDEX_RE = re.compile(r'<meta\s+name="robots"\s+content="noindex, nofollow">', re.I)
+STUB_REFRESH_RE = re.compile(
+    r'<meta\s+http-equiv="refresh"\s+content="0;\s*url=https://alphageninsurance\.com/[^"]*">', re.I)
+STUB_BODY_RE = re.compile(r"<body>\s*</body>", re.I)
+
+
+def is_redirect_stub(text):
+    return bool(text and STUB_NOINDEX_RE.search(text) and STUB_REFRESH_RE.search(text)
+                and STUB_BODY_RE.search(text) and not MAIN_RE.search(text))
+
+
 def is_page(path):
     return page_kind(path) in ("blog-post", "page", "blog-index")
 
