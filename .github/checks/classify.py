@@ -23,6 +23,7 @@ import glob
 import json
 import os
 import subprocess
+from collections import Counter
 
 import sitelib as S
 
@@ -147,6 +148,22 @@ def classify(src):
         if base is not None:
             _, out_base = S.split_main(base)
             main_head, out_head = S.split_main(head)
+            # GLOBAL §8a: analytics, tracking, schema and form changes are code.
+            # The corpus check above only sees blocks that are new to the site,
+            # so removing a block (e.g. a gtag event) or adding a copy of one
+            # that exists elsewhere passed as "copy". Compare this page's own
+            # blocks inside the copy, before and after; only a pure FAQPage
+            # JSON-LD block may come or go.
+            main_base, _ = S.split_main(base)
+            before = Counter(b for b in S.active_blocks(main_base) if not S.is_faq_jsonld(b))
+            after = Counter(b for b in S.active_blocks(main_head) if not S.is_faq_jsonld(b))
+            for b in (before - after):
+                problems.append("removes or changes a script/form/schema/tracking block in the page copy: "
+                                f"`{b[:90]}`")
+            for b in (after - before):
+                if b in corpus:  # a novel block is already reported above
+                    problems.append("adds a script/form/schema/tracking block to the page copy: "
+                                    f"`{b[:90]}`")
             if not main_head:
                 problems.append("page has no <main> element")
             elif S.norm(out_base) != S.norm(out_head):
