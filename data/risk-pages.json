@@ -223,6 +223,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 160 Business Owners Section; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "bop", "caption": "What a BOP typically packages, and what usually sits outside it. Insurers set their own rules.", "alt": "Inside: property, general liability and, on many forms, business income. Usually outside: workers’ compensation, flood, vehicles you own, professional mistakes, and cyber and employment claims unless added."},
       "agile_tag": "BOP",
       "related_labels": {}
     },
@@ -339,6 +340,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 126 Commercial General Liability Section; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "which-policy", "caption": "Six incidents and where each claim usually starts. The wording of the policy decides.", "alt": "A customer slips: general liability. A cook burns a hand: workers’ compensation. Your advice costs a client money: professional liability. Card data is stolen: cyber. Your van hits a parked car: commercial auto. A guest you served causes a crash: liquor liability."},
       "agile_tag": "General-Liability"
     },
     {
@@ -453,6 +455,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and the ACORD 130 FL Florida Workers Compensation Application; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "headcount", "caption": "When Florida makes workers’ compensation compulsory. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\">Fla. Stat. 440.02(20)(b)2</a>. Agriculture has separate rules.", "alt": "Construction industry: one or more employees, part-time included. Most other private employers: four or more employees, part-time included."},
       "agile_tag": "Workers-Comp"
     },
     {
@@ -569,6 +572,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 140 Property Section, with an ACORD 139 Statement of Values for several locations; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-12-09",
+      "figure": {"img": "deductible", "caption": "How the same wind loss splits under four deductibles on the same building. Illustration, not a quote.", "alt": "A $60,000 wind loss on a building insured for $1,000,000. With a flat $5,000 deductible you pay $5,000. At 2% of insured value you pay $20,000, at 5% you pay $50,000, and at 10% you pay the whole $60,000."},
       "agile_tag": "Commercial-Property"
     },
     {
@@ -677,6 +681,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 84 Dwelling Fire Application for one- to four-family homes, or the ACORD 125 and ACORD 140 for larger buildings; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-12-09",
+      "figure": {"img": "notice", "caption": "General notice rules for Florida insurers. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/627.4133\">Fla. Stat. 627.4133</a>. Exceptions apply.", "alt": "45 days’ notice of nonrenewal or of the renewal premium on most property and casualty policies. 120 days’ notice of nonrenewal on residential property policies, including apartment buildings and condominium associations."},
       "agile_tag": "Habitational",
       "related_labels": {
         "/multifamily-hoa-insurance-broward-county/": "Multifamily and HOA insurance in Broward County",
@@ -806,6 +811,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application, ACORD 126 Commercial General Liability Section and, for workers' compensation, the ACORD 130 FL; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-12-09",
+      "figure": {"img": "headcount", "caption": "The construction industry has its own headcount for workers’ compensation. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\">Fla. Stat. 440.02(20)(b)2</a>.", "alt": "Construction industry: one or more employees, part-time included. Most other private employers: four or more employees, part-time included."},
       "agile_tag": "Contractors"
     },
     {
@@ -952,6 +958,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 and ACORD 140 sections (or the ACORD 160 for a business owner's policy) and the ACORD 803 Liquor Liability Section; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-12-09",
+      "figure": {"img": "interruption", "caption": "How a business income claim usually runs. Waiting periods are often stated in hours.", "alt": "Timeline of sales after a loss: a waiting period, then the period of restoration, then the doors reopen, then customers return."},
       "agile_tag": "Restaurants"
     },
     {
@@ -1066,6 +1073,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 834 Cyber and Privacy Coverage section; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "breach-clock", "caption": "Florida’s notice deadline after a breach. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/501.171\">Fla. Stat. 501.171</a>. Limited extensions and exceptions apply.", "alt": "Day 0: you determine there was a breach or have reason to believe so. Day 30: notice is due to the individuals affected, and to the Florida Department of Legal Affairs if 500 or more are in Florida."},
       "agile_tag": "Cyber",
       "related_labels": {}
     },
@@ -1174,6 +1182,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 825 Professional/Specialty Insurance Application, often with the ACORD 187 Professional Liability Supplement; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "claims-made", "caption": "How a claims-made form usually reads. An extended reporting period can move the right-hand line.", "alt": "Work done before the retroactive date is usually outside. Work after that date with a claim made while the policy is in force is inside the window. A claim made after the policy ends is usually outside."},
       "agile_tag": "Professional-Liability",
       "related_labels": {}
     },
@@ -1279,6 +1288,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 131 Umbrella/Excess Section; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "umbrella", "caption": "How the layers stack. Illustration with round numbers, not a recommended limit.", "alt": "A $2,000,000 umbrella sits over general, auto and employer’s liability policies of $1,000,000 each. On a $2,400,000 judgment, $1,000,000 comes from general liability and $1,400,000 from the umbrella."},
       "agile_tag": "Commercial-Umbrella"
     },
     {
@@ -1697,6 +1707,7 @@
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application, ACORD 127 Business Auto Section and ACORD 129 Vehicle Schedule, with the Florida ACORD 137 FL state section; some also use the ACORD 163 Commercial Auto Driver Information Schedule; many also use their own application or supplement.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "cars", "caption": "Three kinds of vehicle to ask about, including the ones you do not own.", "alt": "Owned vehicles are titled to the business and go on the schedule. Hired vehicles are rented, leased or borrowed. Non-owned vehicles are employees’ own cars used on your errand."},
       "agile_tag": "Commercial-Auto"
     },
     {
@@ -2446,6 +2457,7 @@
       "application_forms": "Application forms: private flood insurers use their own applications.",
       "pricing": null,
       "last_reviewed": "2026-10-31",
+      "figure": {"img": "wind-flood", "caption": "One storm, two causes. Wind and flood are usually insured separately.", "alt": "Wind can be inside the property policy, on a separate wind policy, or excluded, with its own deductible. Flood is commonly excluded from property forms and BOPs and bought as a separate policy."},
       "agile_tag": "Flood"
     }
   ]
