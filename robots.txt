@@ -6,6 +6,7 @@ Disallow: /secure-info/
 Disallow: /cdn-cgi/
 # Retired WordPress/WooCommerce endpoints (site left WordPress 2026-09-29)
 Disallow: /feed/
+Disallow: /wp-content/
 Disallow: /*?wc-ajax=
 
 Sitemap: https://alphageninsurance.com/sitemap.xml
