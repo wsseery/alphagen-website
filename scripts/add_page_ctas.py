@@ -113,7 +113,7 @@ def add_strip(main):
 
 
 def add_magnet(main, kind):
-    if 'class="magnet"' in main:
+    if 'class="magnet' in main:
         return main
     block = MAGNETS[kind]
     for pat in (r'\n([ \t]*)<h2[^>]*\bid="faq"', r'\n([ \t]*)<h2[^>]*\bid="related"',

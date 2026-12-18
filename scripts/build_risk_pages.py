@@ -42,6 +42,32 @@ DOLLAR_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?(?:\s?(?:k|K|million|billion))?"
 
 e = html.escape
 
+# Pixel sizes of the guidebook diagrams, so pages reserve the space before they load.
+IMG_SIZES = {
+    "guide-bop-tall.webp": (782, 691),
+    "guide-bop.webp": (1440, 546),
+    "guide-breach-clock-tall.webp": (782, 456),
+    "guide-breach-clock.webp": (1440, 346),
+    "guide-cars-tall.webp": (782, 491),
+    "guide-cars.webp": (1440, 466),
+    "guide-claims-made-tall.webp": (782, 490),
+    "guide-claims-made.webp": (1440, 514),
+    "guide-deductible-tall.webp": (782, 597),
+    "guide-deductible.webp": (1440, 490),
+    "guide-headcount-tall.webp": (782, 434),
+    "guide-headcount.webp": (1440, 458),
+    "guide-interruption-tall.webp": (782, 465),
+    "guide-interruption.webp": (1440, 506),
+    "guide-notice-tall.webp": (782, 520),
+    "guide-notice.webp": (1440, 458),
+    "guide-umbrella-tall.webp": (782, 532),
+    "guide-umbrella.webp": (1440, 466),
+    "guide-which-policy-tall.webp": (782, 626),
+    "guide-which-policy.webp": (1440, 574),
+    "guide-wind-flood-tall.webp": (782, 476),
+    "guide-wind-flood.webp": (1440, 546),
+}
+
 # --- W1 (2026-12-09): call/quote strip under the H1 and lead-magnet boxes --------
 # Also applied to the hand-built local pages and blog posts by scripts/add_page_ctas.py.
 # Neither block counts as a CTA for .github/checks/sitelib.py ctas(): no .btn class,
@@ -50,12 +76,15 @@ CTA_STRIP = ('<p class="cta-strip"><a href="tel:5612200402" class="cta-strip-cal
              'data-mcta="call">Talk to Bill</a><a href="#quote" class="cta-strip-quote" '
              'data-mcta="quote">Get a quote</a></p>')
 MAGNETS = {
-    "ebook": ('<aside class="magnet" aria-label="Free download">\n'
-              '  <p class="magnet-kicker">Free download</p>\n'
-              '  <p><strong>The AlphaGen Commercial Insurance Ebook.</strong> Tell us a little about your '
-              'business and the risk you want to insure, and we will send it to you. '
-              '<a href="/commercial-insurance-quote/download-commercial-insurance-ebook/" '
-              'data-cta="magnet_ebook">Get the free ebook &rarr;</a></p>\n'
+    "ebook": ('<aside class="magnet magnet-book" aria-label="Free guidebook">\n'
+              '  <img src="/assets/img/guidebook-cover.webp" alt="" width="560" height="725" loading="lazy" decoding="async">\n'
+              '  <div>\n'
+              '    <p class="magnet-kicker">Free guidebook</p>\n'
+              '    <p><strong>Commercial Insurance Guidebook, 2027 Florida edition.</strong> One picture per policy, '
+              'where the gaps usually sit, and what to ask about your own.</p>\n'
+              '    <p class="magnet-go"><a href="/commercial-insurance-quote/download-commercial-insurance-ebook/" '
+              'data-cta="magnet_ebook">Get the free guidebook &rarr;</a></p>\n'
+              '  </div>\n'
               '</aside>'),
     "relocation": ('<aside class="magnet" aria-label="Free guide">\n'
                    '  <p class="magnet-kicker">Moving to Florida?</p>\n'
@@ -89,6 +118,25 @@ def magnet_for(page):
 def magnet_html(page, indent="    "):
     kind = magnet_for(page)
     return (indent + MAGNETS[kind].replace("\n", "\n" + indent) + "\n\n") if kind else ""
+
+
+def figure_html(page):
+    """The page's guidebook diagram (2026-12-17): a wide file, and a -tall one with larger
+    type for phones. Both come from the guidebook build on Drive
+    (01_AlphaGen/content/guide-2027/). The alt text says everything the picture does."""
+    fig = page.get("figure")
+    if not fig:
+        return ""
+    wide, tall = (IMG_SIZES[f"guide-{fig['img']}{x}.webp"] for x in ("", "-tall"))
+    return f"""    <figure class="guide-fig">
+      <picture>
+        <source media="(max-width: 640px)" srcset="/assets/img/guide-{fig['img']}-tall.webp" width="{tall[0]}" height="{tall[1]}">
+        <img src="/assets/img/guide-{fig['img']}.webp" alt="{e(fig['alt'])}" width="{wide[0]}" height="{wide[1]}" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>{fig['caption']}</figcaption>
+    </figure>
+
+"""
 
 
 # --- shared site chrome, read from index.html --------------------------------
@@ -332,7 +380,7 @@ def risk_page(page, cfg, by_slug, parts):
     </ul>
     <p><strong>{cfg['coverage_caveat']}</strong></p>
 
-{asks_section(page, cfg)}
+{figure_html(page)}{asks_section(page, cfg)}
 
 {pricing_section(page, cfg)}
 
