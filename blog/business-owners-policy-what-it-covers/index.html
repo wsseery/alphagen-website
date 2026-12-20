@@ -121,9 +121,56 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p>For a low-hazard business with one location, no employees driving and no professional advice being sold, a BOP is genuinely efficient &#8212; two policies, one bill, one renewal date, one declarations page. The mistake is not buying one. The mistake is treating the bundle as the whole program and discovering the edges during a claim.</p>
     <p>Not sure whether your BOP leaves one of these three open?</p>
 
-    <p id="quote"><strong><a href="/general-inquiry/" data-cta="post_business_owners_policy_inquiry">Send us a general inquiry &rarr;</a></strong></p>
+    <form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="BOP">
+  <input type="hidden" name="line" value="general-inquiry">
+  <input type="hidden" name="risk" value="Business owner&#x27;s policy">
+  <fieldset>
+    <legend class="visually-hidden">Ask about a business owner&#x27;s policy</legend>
+
+    <div class="ag-field">
+      <label for="ag-post-bop-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-bop-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-bop-company">Company / business name</label>
+      <input id="ag-post-bop-company" name="company" type="text" autocomplete="organization" maxlength="160">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-bop-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-bop-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-bop-phone">Phone</label>
+      <input id="ag-post-bop-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-post-bop-notes">Anything else we should know?</label>
+      <textarea id="ag-post-bop-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">What the business does, number of employees, whether anyone drives for work, and your renewal date.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-post-bop-website">Leave this field empty</label>
+      <input id="ag-post-bop-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my quote</button>
+
+    <p class="ag-privacy">We use your details only to prepare your quote. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
+<p class="form-help">Prefer to talk? Call <a href="tel:5612200402">(561) 220-0402</a> or email <a href="mailto:bill@alphageninsurance.com">bill@alphageninsurance.com</a></p>
 
     <p><em>Educational only &#8212; not legal or coverage advice. Coverage depends on your policy&#8217;s actual terms. Not a contract of insurance. Coverage subject to underwriting. AlphaGen Insurance Agency &middot; Boca Raton, FL &middot; FL 2-20 Lic. G164863.</em></p>
+
+    <p class="small">Related coverage: <a href="/business-insurance-boca-raton/">Business insurance in Boca Raton</a>.</p>
 
     <p style="margin-top:2rem"><a href="/blog/">&larr; Back to the blog</a></p>
   </div>

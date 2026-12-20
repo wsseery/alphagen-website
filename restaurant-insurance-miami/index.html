@@ -183,7 +183,55 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p><strong>Do I need a state license before I can be quoted?</strong><br>A public food service establishment must hold a license from the Division of Hotels and Restaurants under s. 509.241(1), F.S. The license is also what an underwriter uses to establish what is being quoted.</p>
     <p><strong>Who insures the kitchen build-out?</strong><br>Whichever of the landlord's policy and your own property schedule says so. Compare the lease's improvements clause against your schedule — a build-out insured by neither party is a common gap.</p>
 
-    <p id="quote"><strong><a href="/general-inquiry/" data-cta="class_miami_restaurant_inquiry">Tell us about your Miami restaurant and we will read the policy you hold</a></strong></p>
+    <h2 id="quote">Ask for a Miami restaurant quote</h2>
+    <p>Tell us about your Miami restaurant and we will read the policy you hold. We will reply the same business day with what we need from you.</p>
+
+<form class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="Restaurants">
+  <input type="hidden" name="line" value="general-liability">
+  <input type="hidden" name="risk" value="Restaurants (Miami)">
+  <fieldset>
+    <legend class="visually-hidden">Request a restaurant insurance quote</legend>
+
+    <div class="ag-field">
+      <label for="ag-restaurant-miami-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-restaurant-miami-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-restaurant-miami-company">Company / business name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-restaurant-miami-company" name="company" type="text" required autocomplete="organization" maxlength="160">
+    </div>
+    <div class="ag-field">
+      <label for="ag-restaurant-miami-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-restaurant-miami-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-restaurant-miami-phone">Phone<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-restaurant-miami-phone" name="phone" type="tel" required autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-restaurant-miami-notes">Anything else we should know?</label>
+      <textarea id="ag-restaurant-miami-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">Neighborhood, seats, food and alcohol sales, closing time, current insurer and renewal date — whatever helps us quote accurately.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-restaurant-miami-website">Leave this field empty</label>
+      <input id="ag-restaurant-miami-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my quote</button>
+
+    <p class="ag-privacy">We use your details only to prepare your quote. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
+<p class="form-help">Prefer to talk? Call <a href="tel:5612200402">(561) 220-0402</a> or email <a href="mailto:bill@alphageninsurance.com">bill@alphageninsurance.com</a></p>
 
     <hr>
     <p><em>AlphaGen Insurance Agency is licensed in the State of Florida (2-20 General Lines, License G164863). This content is for general informational purposes only and is not a contract of insurance. Coverage is subject to eligibility, underwriting, and the terms, conditions, and exclusions of the issued policy. Rates and availability vary by state and are subject to change.</em></p>
