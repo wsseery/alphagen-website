@@ -380,7 +380,7 @@
       "description": "Who must carry workers' comp in Florida, how premium is built from payroll and class codes, and what insurers ask for.",
       "card_title": "Workers' compensation",
       "card_text": "Medical care and wage benefits for employees hurt on the job.",
-      "intro": "Workers' compensation pays medical care and lost-wage benefits to employees injured on the job, under Florida's workers' compensation law, and generally limits employees' right to sue the employer for those injuries. Premium is built from payroll by job classification, not a flat price.",
+      "intro": "In Florida, a business outside construction must carry workers' compensation once it has four or more employees, and a construction business must carry it from its first employee. A company with two employees needs it only if it is in construction, or if business owners who are corporate officers bring the count to four (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\" rel=\"nofollow\">Fla. Stat. 440.02(20)(b)</a>; <a href=\"https://www.myfloridacfo.com/division/wc/employer/coverage-requirements\" rel=\"nofollow\">Florida Division of Workers' Compensation</a>, both read December 20, 2026). Agriculture has its own counts: six regular employees or twelve seasonal workers, per the Division. Workers' compensation pays medical care and lost-wage benefits to employees injured on the job and generally limits employees' right to sue the employer for those injuries. Premium is built from payroll by job classification, not a flat price.",
       "who": [
         "Florida employers who meet the state's employee-count thresholds, which are lower for construction businesses than for most other industries. The thresholds and the exemptions are set out in Florida's workers' compensation law, Chapter 440.",
         "Businesses that hire subcontractors, because a contractor can become responsible for an uninsured subcontractor's workers."
@@ -483,7 +483,7 @@
       ],
       "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and the ACORD 130 FL Florida Workers Compensation Application; many also use their own application or supplement.",
       "pricing": null,
-      "last_reviewed": "2026-10-31",
+      "last_reviewed": "2026-12-20",
       "figure": {"img": "headcount", "caption": "When Florida makes workers’ compensation compulsory. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\">Fla. Stat. 440.02(20)(b)2</a>. Agriculture has separate rules.", "alt": "Construction industry: one or more employees, part-time included. Most other private employers: four or more employees, part-time included."},
       "agile_tag": "Workers-Comp"
     },
@@ -2229,7 +2229,7 @@
       "description": "Liquor liability, assault and battery wording, door staff and closing time: what Florida bar and nightclub owners are asked, and how the policies fit.",
       "card_title": "Bars and nightclubs",
       "card_text": "Liquor liability, security questions and late hours, explained.",
-      "intro": "A bar or nightclub is quoted on things a restaurant is rarely asked about: closing time, the door policy, who checks ID and what happens when a fight starts. The insurance is usually several policies, with liquor liability bought separately from general liability.",
+      "intro": "Under Florida's dram shop statute, a seller is generally not liable for injury or damage caused by an adult customer's intoxication, with two exceptions: willfully and unlawfully serving someone under the legal drinking age, and knowingly serving a person habitually addicted to alcohol (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/768.125\" rel=\"nofollow\">Fla. Stat. 768.125</a>, 2026 text read December 20, 2026). We found no liquor liability insurance requirement in that statute, in the responsible vendor statute (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/561.705\" rel=\"nofollow\">Fla. Stat. 561.705</a>) or on the <a href=\"https://www2.myfloridalicense.com/alcoholic-beverages-and-tobacco/\" rel=\"nofollow\">Division of Alcoholic Beverages and Tobacco</a> pages we read. The requirement usually comes from a lease, a lender or a venue contract, and a claim can still be filed and defended even where the statute protects the seller. A bar is also quoted on things a restaurant is rarely asked about: closing time, the door policy, who checks ID and what happens when a fight starts.",
       "who": [
         "Bars, taverns, breweries, lounges, nightclubs, and restaurants whose bar stays busy after the kitchen closes.",
         "Buyers taking over a licensed venue, who usually need proof of insurance for the landlord and the lender before closing."
@@ -2376,7 +2376,8 @@
       "description": "Florida ties an electrical contractor's license and permits to proof of insurance. What you need, what insurers ask, and how to get a quote.",
       "card_title": "Electricians",
       "card_text": "License minimums, workers' comp, tools and certificates.",
-      "intro": "For a Florida electrical contractor, insurance is a licensing requirement as well as a customer one. The state asks for proof at certification and again at renewal, a city can hold up a permit without it, and the general contractor usually wants more than the state does.",
+      "intro": "Florida's electrical contractor rule sets the minimum insurance for certification: public liability of $100,000 per person and $300,000 per occurrence plus $500,000 for property damage, or a combined single limit of at least $800,000, both including completed operations and products, with workers' compensation or an accepted exemption alongside (<a href=\"https://www.flrules.org/gateway/ruleNo.asp?id=61G6-5.008\" rel=\"nofollow\">Fla. Admin. Code 61G6-5.008</a>; <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/489.515\" rel=\"nofollow\">Fla. Stat. 489.515</a>). We read the rule text on flrules.org, last amended August 3, 2008, on December 20, 2026. Insurance is a licensing requirement as well as a customer one, and the general contractor usually wants more than the state does.",
+      "answer_source": "https://www.flrules.org/gateway/ruleNo.asp?id=61G6-5.008",
       "who": [
         "Certified and registered electrical contractors, alarm and low-voltage contractors, and one-truck shops hiring their first helper.",
         "Electrical subcontractors from Orlando to Miami who need a certificate with specific limits before a general contractor will let them on site."
@@ -2792,6 +2793,8 @@
       "card_title": "Hired and non-owned auto",
       "card_text": "For businesses whose people drive cars the business does not own.",
       "intro": "Hired and non-owned auto insurance is liability coverage for your business when someone drives a rented, borrowed or personal car on your business. It is usually added to another policy, and a business can often buy it without owning a single vehicle.",
+      "definitions_heading": "What the terms mean",
+      "definitions": [{"term": "Hired auto", "text": "A vehicle your business rents, leases for a short term or borrows and uses on its business."}, {"term": "Non-owned auto", "text": "A vehicle your business does not own, rent or lease, most often an employee's own car used on a business errand."}, {"term": "What it does not cover", "text": "Damage to the employee's own car, and damage to the rental itself unless hired physical damage is added. Vehicles the business owns go on a commercial auto policy. What a given policy does depends on its wording."}],
       "who": [
         "Offices, agencies, caterers, contractors, home health and delivery businesses whose staff run errands or visit clients in their own cars.",
         "Businesses asked for it by a contract, a landlord or a client's vendor form."
