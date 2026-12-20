@@ -162,11 +162,60 @@ gtag('js',new Date());gtag('config','G-RG0E11KB0Q');
     <p><strong>Why does my license type come up in an insurance application?</strong><br>Because a special restaurant license under <a href="https://www.flsenate.gov/Laws/Statutes/2026/561.20">s. 561.20(2)(a)4, F.S.</a> carries a continuing revenue test &mdash; at least 51 percent of gross food and beverage revenue from food and non-alcoholic beverages &mdash; and an underwriter is reading the same ratio.</p>
     <p><strong>What changes when we pour off-premises?</strong><br>Both the license question and the policy question change. Raise the specific event with your agent before the date, not after.</p>
 
-    <p id="quote">If you serve alcohol in Florida and are not sure which document answers which question, <a href="/general-inquiry/" data-cta="post_liquor_general_inquiry">send us the details and we will read the policy you actually hold</a>.</p>
+    <p><strong>If you serve alcohol in Florida and are not sure which document answers which question, send us the details and we will read the policy you actually hold.</strong></p>
+
+<form id="quote" class="ag-form" method="POST" action="/api/quote" novalidate data-agile-group="Commercial" data-agile-line="Bars-Nightclubs">
+  <input type="hidden" name="line" value="general-liability">
+  <input type="hidden" name="risk" value="Liquor liability">
+  <fieldset>
+    <legend class="visually-hidden">Request a liquor liability quote</legend>
+
+    <div class="ag-field">
+      <label for="ag-post-liquor-name">Full name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-liquor-name" name="name" type="text" required autocomplete="name" maxlength="120" autocapitalize="words">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-liquor-company">Company / business name<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-liquor-company" name="company" type="text" required autocomplete="organization" maxlength="160">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-liquor-email">Email<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-liquor-email" name="email" type="email" required autocomplete="email" maxlength="200" inputmode="email" spellcheck="false">
+    </div>
+    <div class="ag-field">
+      <label for="ag-post-liquor-phone">Phone<span class="ag-req" aria-hidden="true">*</span></label>
+      <input id="ag-post-liquor-phone" name="phone" type="tel" required autocomplete="tel" maxlength="40" inputmode="tel" placeholder="(561) 555-0100">
+    </div>
+
+    <div class="ag-field">
+      <label for="ag-post-liquor-notes">Anything else we should know?</label>
+      <textarea id="ag-post-liquor-notes" name="notes" rows="4" maxlength="4000"></textarea>
+      <p class="ag-hint">Type of venue, food and alcohol sales, closing time, entertainment, current insurer and renewal date.</p>
+    </div>
+
+    <!-- Hidden from people and from screen readers. Bots fill it; the server then
+         answers as though it succeeded and stores nothing. -->
+    <div class="ag-hp" aria-hidden="true">
+      <label for="ag-post-liquor-website">Leave this field empty</label>
+      <input id="ag-post-liquor-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAFJE_EDJ9yD3WxUQ" data-theme="light" data-appearance="interaction-only"></div>
+
+    <button type="submit" class="btn btn-primary btn-block">Request my quote</button>
+
+    <p class="ag-privacy">We use your details only to prepare your quote. See our
+      <a href="/privacy-policy/">privacy policy</a>.</p>
+  </fieldset>
+</form>
+
+<p class="form-help">Prefer to talk? Call <a href="tel:5612200402">(561) 220-0402</a> or email <a href="mailto:bill@alphageninsurance.com">bill@alphageninsurance.com</a></p>
 
     <hr>
     <p><em>AlphaGen Insurance Agency is licensed in the State of Florida (2-20 General Lines, License G164863). This content is for general informational purposes only and is not a contract of insurance. Coverage is subject to eligibility, underwriting, and the terms, conditions, and exclusions of the issued policy. Rates and availability vary by state and are subject to change.</em></p>
     <p>AlphaGen Insurance Agency &middot; 5550 Glades Road, Boca Raton &middot; (561) 220-0402</p>
+
+    <p class="small">Related coverage: <a href="/bar-nightclub-insurance-florida/">Bar and nightclub insurance in Florida</a> &middot; <a href="/event-insurance-florida/">Event insurance in Florida</a> &middot; <a href="/catering-food-truck-insurance-florida/">Catering and food truck insurance in Florida</a>.</p>
 
     <p style="margin-top:2rem"><a href="/blog/">&larr; Back to the blog</a></p>
   </div>

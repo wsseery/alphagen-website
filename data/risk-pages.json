@@ -22,6 +22,10 @@
     "form_legend": "Ask AlphaGen about insurance coverage",
     "local_pages": [
       [
+        "/business-insurance-boca-raton/",
+        "Business insurance in Boca Raton"
+      ],
+      [
         "/restaurant-insurance-boca-raton/",
         "Restaurant insurance in Boca Raton"
       ],
@@ -72,6 +76,18 @@
       [
         "/multifamily-hoa-insurance-palm-beach-county/",
         "Multifamily and HOA insurance in Palm Beach County"
+      ],
+      [
+        "/restaurant-insurance-orlando/",
+        "Restaurant insurance in Orlando"
+      ],
+      [
+        "/restaurant-insurance-miami/",
+        "Restaurant insurance in Miami"
+      ],
+      [
+        "/general-liability-insurance-broward-county/",
+        "General liability insurance in Broward County"
       ]
     ],
     "faqs": [
@@ -96,7 +112,7 @@
         "a_plain": "Only after an insurer has seen your details. Each page explains what drives the price for that line, but the premium itself depends on your own business or property."
       }
     ],
-    "last_reviewed": "2026-12-09"
+    "last_reviewed": "2026-12-20"
   },
   "pages": [
     {
@@ -146,7 +162,9 @@
         "general-liability-insurance-florida",
         "commercial-property-insurance-florida",
         "cyber-insurance-florida",
-        "/blog/business-owners-policy-what-it-covers/"
+        "/blog/business-owners-policy-what-it-covers/",
+        "/business-insurance-boca-raton/",
+        "hired-and-non-owned-auto-insurance-florida"
       ],
       "insurer_requests": [
         {
@@ -227,7 +245,8 @@
       "figure": {"img": "bop", "caption": "What a BOP typically packages, and what usually sits outside it. Insurers set their own rules.", "alt": "Inside: property, general liability and, on many forms, business income. Usually outside: workers’ compensation, flood, vehicles you own, professional mistakes, and cyber and employment claims unless added."},
       "agile_tag": "BOP",
       "related_labels": {
-        "/blog/business-owners-policy-what-it-covers/": "What a business owners policy covers, and what it leaves out (blog)"
+        "/blog/business-owners-policy-what-it-covers/": "What a business owners policy covers, and what it leaves out (blog)",
+        "/business-insurance-boca-raton/": "Business insurance in Boca Raton"
       }
     },
     {
@@ -278,11 +297,14 @@
         "contractor-insurance-florida",
         "commercial-umbrella-insurance-florida",
         "/blog/general-liability-insurance-plain-english/",
-        "/general-liability-insurance-broward-county/"
+        "/general-liability-insurance-broward-county/",
+        "/business-insurance-boca-raton/",
+        "salon-insurance-florida"
       ],
       "related_labels": {
         "/blog/general-liability-insurance-plain-english/": "General liability in plain English (blog)",
-        "/general-liability-insurance-broward-county/": "General liability insurance in Broward County"
+        "/general-liability-insurance-broward-county/": "General liability insurance in Broward County",
+        "/business-insurance-boca-raton/": "Business insurance in Boca Raton"
       },
       "insurer_requests": [
         {
@@ -393,7 +415,9 @@
       "related": [
         "contractor-insurance-florida",
         "general-liability-insurance-florida",
-        "/blog/florida-workers-compensation-requirements-employees/"
+        "/blog/florida-workers-compensation-requirements-employees/",
+        "general-contractor-insurance-florida",
+        "electrician-insurance-florida"
       ],
       "related_labels": {
         "/blog/florida-workers-compensation-requirements-employees/": "Florida workers' comp requirements (blog)"
@@ -513,7 +537,8 @@
         "/commercial-property-insurance-boca-raton/",
         "/commercial-property-insurance-fort-lauderdale/",
         "/commercial-property-insurance-west-palm-beach/",
-        "/blog/debris-removal-coverage-commercial-property/"
+        "/blog/debris-removal-coverage-commercial-property/",
+        "apartment-building-insurance-florida"
       ],
       "related_labels": {
         "/commercial-property-insurance-boca-raton/": "Commercial property insurance in Boca Raton",
@@ -628,7 +653,8 @@
         "homeowners-insurance-florida",
         "flood-insurance-florida",
         "/multifamily-hoa-insurance-broward-county/",
-        "/multifamily-hoa-insurance-palm-beach-county/"
+        "/multifamily-hoa-insurance-palm-beach-county/",
+        "apartment-building-insurance-florida"
       ],
       "insurer_requests": [
         {
@@ -705,7 +731,7 @@
       "card_text": "Liability, workers' comp, tools and projects for trades and builders.",
       "intro": "Contractors usually carry several policies at once: general liability for the work, workers' compensation for the crew, inland marine for tools and equipment, and builder's risk while a project is under way. General contractors and owners often decide which ones you need through the contract.",
       "who": [
-        "General contractors, specialty trades (roofing, electrical, plumbing, HVAC, carpentry), handymen and remodelers working in Florida.",
+        "<a href=\"/general-contractor-insurance-florida/\">General contractors</a>, specialty trades (roofing, <a href=\"/electrician-insurance-florida/\">electrical</a>, plumbing, HVAC, carpentry), handymen and remodelers working in Florida.",
         "Subcontractors asked by a general contractor to carry specific limits and endorsements before they can start."
       ],
       "includes": [
@@ -749,7 +775,9 @@
         "surety-bonds-florida",
         "/contractor-insurance-fort-lauderdale/",
         "/contractor-insurance-boca-raton/",
-        "/blog/contractor-insurance-fort-lauderdale-before-a-bid/"
+        "/blog/contractor-insurance-fort-lauderdale-before-a-bid/",
+        "electrician-insurance-florida",
+        "general-contractor-insurance-florida"
       ],
       "related_labels": {
         "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale",
@@ -866,8 +894,8 @@
         },
         {
           "q": "Do you insure restaurants in Miami, Orlando and Fort Lauderdale?",
-          "a": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for <a href=\"/restaurant-insurance-miami/\">Miami</a>, <a href=\"/restaurant-insurance-boca-raton/\">Boca Raton</a> and <a href=\"/restaurant-insurance-fort-lauderdale/\">Fort Lauderdale and Broward County</a>.",
-          "a_plain": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for Miami, Boca Raton and for Fort Lauderdale and Broward County."
+          "a": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for <a href=\"/restaurant-insurance-miami/\">Miami</a>, <a href=\"/restaurant-insurance-orlando/\">Orlando</a>, <a href=\"/restaurant-insurance-boca-raton/\">Boca Raton</a> and <a href=\"/restaurant-insurance-fort-lauderdale/\">Fort Lauderdale and Broward County</a>.",
+          "a_plain": "Yes. We are based in Boca Raton and quote Florida restaurants statewide, subject to each insurer's appetite. The questions an underwriter asks are the same in Miami, Orlando or Fort Lauderdale; we have local pages for Miami, Orlando, Boca Raton and Fort Lauderdale and Broward County."
         }
       ],
       "related": [
@@ -879,7 +907,10 @@
         "/restaurant-insurance-west-palm-beach/",
         "/restaurant-insurance-delray-beach/",
         "/restaurant-insurance-miami/",
-        "/blog/liquor-liability-insurance-florida/"
+        "/blog/liquor-liability-insurance-florida/",
+        "bar-nightclub-insurance-florida",
+        "catering-food-truck-insurance-florida",
+        "/restaurant-insurance-orlando/"
       ],
       "related_labels": {
         "/restaurant-insurance-boca-raton/": "Restaurant insurance in Boca Raton",
@@ -887,7 +918,8 @@
         "/restaurant-insurance-west-palm-beach/": "Restaurant insurance in West Palm Beach",
         "/restaurant-insurance-delray-beach/": "Restaurant insurance in Delray Beach",
         "/restaurant-insurance-miami/": "Restaurant insurance in Miami",
-        "/blog/liquor-liability-insurance-florida/": "Liquor liability insurance in Florida: what to check (blog)"
+        "/blog/liquor-liability-insurance-florida/": "Liquor liability insurance in Florida: what to check (blog)",
+        "/restaurant-insurance-orlando/": "Restaurant insurance in Orlando"
       },
       "insurer_requests": [
         {
@@ -1349,7 +1381,8 @@
         "contractor-insurance-florida",
         "commercial-property-insurance-florida",
         "general-liability-insurance-florida",
-        "inland-marine-insurance-florida"
+        "inland-marine-insurance-florida",
+        "general-contractor-insurance-florida"
       ],
       "insurer_requests": [
         {
@@ -1440,7 +1473,9 @@
         "general-liability-insurance-florida",
         "commercial-umbrella-insurance-florida",
         "restaurant-insurance-florida",
-        "/blog/liquor-liability-insurance-florida/"
+        "/blog/liquor-liability-insurance-florida/",
+        "catering-food-truck-insurance-florida",
+        "bar-nightclub-insurance-florida"
       ],
       "insurer_requests": [
         {
@@ -1654,7 +1689,8 @@
         "general-liability-insurance-florida",
         "/blog/commercial-auto-insurance-work-vehicle-florida/",
         "/blog/hired-and-non-owned-auto-insurance-business-no-vehicles/",
-        "/blog/non-owned-auto-coverage-florida-employee-errand/"
+        "/blog/non-owned-auto-coverage-florida-employee-errand/",
+        "hired-and-non-owned-auto-insurance-florida"
       ],
       "related_labels": {
         "/blog/commercial-auto-insurance-work-vehicle-florida/": "Commercial auto for a work vehicle (blog)",
@@ -2181,6 +2217,966 @@
       "last_reviewed": "2026-10-31",
       "agile_tag": "EPLI",
       "related_labels": {}
+    },
+    {
+      "slug": "bar-nightclub-insurance-florida",
+      "group": "commercial",
+      "line": "general-liability",
+      "risk_label": "Bars and nightclubs",
+      "agile_tag": "Bars-Nightclubs",
+      "h1": "Bar and nightclub insurance in Florida",
+      "title": "Bar & Nightclub Insurance in Florida | AlphaGen",
+      "description": "Liquor liability, assault and battery wording, door staff and closing time: what Florida bar and nightclub owners are asked, and how the policies fit.",
+      "card_title": "Bars and nightclubs",
+      "card_text": "Liquor liability, security questions and late hours, explained.",
+      "intro": "A bar or nightclub is quoted on things a restaurant is rarely asked about: closing time, the door policy, who checks ID and what happens when a fight starts. The insurance is usually several policies, with liquor liability bought separately from general liability.",
+      "who": [
+        "Bars, taverns, breweries, lounges, nightclubs, and restaurants whose bar stays busy after the kitchen closes.",
+        "Buyers taking over a licensed venue, who usually need proof of insurance for the landlord and the lender before closing."
+      ],
+      "includes": [
+        "<strong>General liability</strong> — guest injuries such as slips and falls.",
+        "<strong>Liquor liability</strong> — claims tied to serving alcohol, typically a separate policy for businesses that sell it.",
+        "<strong>Assault and battery</strong> — often excluded, or held to a smaller limit than the rest of the policy. Ask which applies to yours.",
+        "<strong>Property and business income</strong> — the build-out, sound and lighting, stock, and income lost after a covered loss.",
+        "<strong>Employment practices liability</strong> — claims by staff such as harassment or wrongful termination, bought separately.",
+        "<strong>Workers' compensation</strong> — injuries to your own employees, including part-time staff."
+      ],
+      "faqs": [
+        {
+          "q": "Does general liability include liquor liability?",
+          "a": "Usually not for a business that sells or serves alcohol. Most general liability forms exclude it for those businesses, so it is bought separately. Read the exclusions page of the policy you hold.",
+          "a_plain": "Usually not for a business that sells or serves alcohol. Most general liability forms exclude it for those businesses, so it is bought separately. Read the exclusions page of the policy you hold."
+        },
+        {
+          "q": "When can a Florida bar be held liable for a customer it served?",
+          "a": "Florida law limits it. A seller does not become liable because an adult customer was intoxicated, with two exceptions: willfully and unlawfully serving someone under the legal drinking age, and knowingly serving a person habitually addicted to alcohol (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/768.125\" rel=\"nofollow\">Fla. Stat. 768.125</a>). A claim can still be filed and still has to be defended.",
+          "a_plain": "Florida law limits it. A seller does not become liable because an adult customer was intoxicated, with two exceptions: willfully and unlawfully serving someone under the legal drinking age, and knowingly serving a person habitually addicted to alcohol (Fla. Stat. 768.125). A claim can still be filed and still has to be defended."
+        },
+        {
+          "q": "What is an assault and battery exclusion?",
+          "a": "Wording that takes claims from fights, and often claims about how security handled them, out of a liability policy or caps them at a smaller limit. It is common on late-night venues, so ask about it before you compare two quotes.",
+          "a_plain": "Wording that takes claims from fights, and often claims about how security handled them, out of a liability policy or caps them at a smaller limit. It is common on late-night venues, so ask about it before you compare two quotes."
+        },
+        {
+          "q": "Does alcohol-service training matter to an insurer?",
+          "a": "Insurers ask about it, and Florida has its own program. A responsible vendor trains servers and managers on set deadlines, holds regular staff meetings and keeps the records (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/561.705\" rel=\"nofollow\">Fla. Stat. 561.705</a>). That status protects the license in certain cases; it is not insurance.",
+          "a_plain": "Insurers ask about it, and Florida has its own program. A responsible vendor trains servers and managers on set deadlines, holds regular staff meetings and keeps the records (Fla. Stat. 561.705). That status protects the license in certain cases; it is not insurance."
+        },
+        {
+          "q": "Do you insure bars in Boca Raton, Delray Beach and Fort Lauderdale?",
+          "a": "We are based in Boca Raton and quote Florida bars and nightclubs statewide, subject to each insurer's appetite. Late-night venues can take longer to place, so start well before the renewal date or the closing.",
+          "a_plain": "We are based in Boca Raton and quote Florida bars and nightclubs statewide, subject to each insurer's appetite. Late-night venues can take longer to place, so start well before the renewal date or the closing."
+        },
+        {
+          "q": "How much does bar insurance cost in Florida?",
+          "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For a bar, the share of sales from alcohol, the closing time and the security plan weigh heavily.",
+          "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For a bar, the share of sales from alcohol, the closing time and the security plan weigh heavily."
+        }
+      ],
+      "related": [
+        "restaurant-insurance-florida",
+        "general-liability-insurance-florida",
+        "employment-practices-liability-insurance-florida",
+        "workers-compensation-insurance-florida",
+        "/restaurant-insurance-delray-beach/",
+        "/blog/liquor-liability-insurance-florida/"
+      ],
+      "related_labels": {
+        "/restaurant-insurance-delray-beach/": "Restaurant insurance in Delray Beach",
+        "/blog/liquor-liability-insurance-florida/": "Liquor liability in Florida: what the statute says (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "Sales and hours",
+          "items": [
+            {
+              "text": "Alcohol sales and food sales, shown separately",
+              "why": "the share of sales from alcohol is the first thing an underwriter looks at"
+            },
+            {
+              "text": "Capacity, square footage, opening days and closing time"
+            },
+            {
+              "text": "Your license type and any past violations"
+            }
+          ]
+        },
+        {
+          "group": "Entertainment and security",
+          "items": [
+            {
+              "text": "DJs, live music, dancing, cover charges and special events"
+            },
+            {
+              "text": "Door and floor staff: your own employees or a contracted company, with that company's certificate of insurance",
+              "why": "if a contractor is uninsured, its claim can land on your policy"
+            },
+            {
+              "text": "How IDs are checked, where cameras cover, and how incidents are written up"
+            },
+            {
+              "text": "Alcohol-service training records for servers and managers"
+            }
+          ]
+        },
+        {
+          "group": "Property details",
+          "items": [
+            {
+              "text": "Construction type, year built, roof age, and fire protection"
+            },
+            {
+              "text": "The value of the build-out, sound, lighting and stock, and what your lease makes you insure"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 and ACORD 140 sections and the ACORD 803 Liquor Liability Section; many also use their own bar or nightclub supplement.",
+      "figure": {"img": "which-policy", "caption": "Six incidents and where each claim usually starts. The wording of the policy decides.", "alt": "A customer slips: general liability. A cook burns a hand: workers’ compensation. Your advice costs a client money: professional liability. Card data is stolen: cyber. Your van hits a parked car: commercial auto. A guest you served causes a crash: liquor liability."},
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "electrician-insurance-florida",
+      "group": "commercial",
+      "line": "general-liability",
+      "risk_label": "Electricians",
+      "agile_tag": "Electricians",
+      "h1": "Electrician insurance in Florida",
+      "title": "Electrician Insurance in Florida | AlphaGen",
+      "description": "Florida ties an electrical contractor's license and permits to proof of insurance. What you need, what insurers ask, and how to get a quote.",
+      "card_title": "Electricians",
+      "card_text": "License minimums, workers' comp, tools and certificates.",
+      "intro": "For a Florida electrical contractor, insurance is a licensing requirement as well as a customer one. The state asks for proof at certification and again at renewal, a city can hold up a permit without it, and the general contractor usually wants more than the state does.",
+      "who": [
+        "Certified and registered electrical contractors, alarm and low-voltage contractors, and one-truck shops hiring their first helper.",
+        "Electrical subcontractors from Orlando to Miami who need a certificate with specific limits before a general contractor will let them on site."
+      ],
+      "includes": [
+        "<strong>General liability</strong> — injury or property damage from your work, including work already finished.",
+        "<strong>Workers' compensation</strong> — in Florida construction the requirement starts with the first employee.",
+        "<strong>Commercial auto</strong> — vans and trucks titled to the business or used mainly for work.",
+        "<strong>Tools and equipment</strong> — testers, benders and stock that travel to the job, usually on an inland marine policy.",
+        "<strong>Umbrella</strong> — higher limits when a contract asks for them."
+      ],
+      "faqs": [
+        {
+          "q": "What insurance does Florida require for an electrical contractor's license?",
+          "a": "Workers' compensation, or an accepted exemption certificate, plus public liability and property damage insurance in the amounts set by the licensing board (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/489.515\" rel=\"nofollow\">Fla. Stat. 489.515</a>). Our post on <a href=\"/blog/electrician-insurance-florida-what-the-state-asks/\">what the state asks an electrical contractor to show</a> lists the current amounts.",
+          "a_plain": "Workers' compensation, or an accepted exemption certificate, plus public liability and property damage insurance in the amounts set by the licensing board (Fla. Stat. 489.515). Our post on what the state asks an electrical contractor to show lists the current amounts."
+        },
+        {
+          "q": "Can a city hold up my permit over insurance?",
+          "a": "Yes. A county or city may suspend or deny a locally issued permit when it finds the contractor has not obtained both coverages (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/489.516\" rel=\"nofollow\">Fla. Stat. 489.516(4)</a>).",
+          "a_plain": "Yes. A county or city may suspend or deny a locally issued permit when it finds the contractor has not obtained both coverages (Fla. Stat. 489.516(4))."
+        },
+        {
+          "q": "I work alone. Do I need workers' compensation?",
+          "a": "The construction threshold is one employee (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\" rel=\"nofollow\">Fla. Stat. 440.02(20)(b)</a>), so the first helper changes the answer. A corporate officer may qualify for an exemption, but it covers that officer only.",
+          "a_plain": "The construction threshold is one employee (Fla. Stat. 440.02(20)(b)), so the first helper changes the answer. A corporate officer may qualify for an exemption, but it covers that officer only."
+        },
+        {
+          "q": "Are the state's minimum limits enough for a general contractor?",
+          "a": "Often not. Contracts commonly ask for higher limits, additional insured status and a waiver of subrogation. Send us the insurance page of the contract and we will quote to it.",
+          "a_plain": "Often not. Contracts commonly ask for higher limits, additional insured status and a waiver of subrogation. Send us the insurance page of the contract and we will quote to it."
+        },
+        {
+          "q": "Do you insure electricians in Orlando and Miami?",
+          "a": "Yes. We are based in Boca Raton and quote Florida electrical contractors statewide, subject to each insurer's appetite.",
+          "a_plain": "Yes. We are based in Boca Raton and quote Florida electrical contractors statewide, subject to each insurer's appetite."
+        },
+        {
+          "q": "How much does electrician insurance cost in Florida?",
+          "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For electricians, payroll by trade class and the split between residential and commercial work matter most.",
+          "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For electricians, payroll by trade class and the split between residential and commercial work matter most."
+        }
+      ],
+      "related": [
+        "contractor-insurance-florida",
+        "general-liability-insurance-florida",
+        "workers-compensation-insurance-florida",
+        "commercial-auto-insurance-florida",
+        "inland-marine-insurance-florida",
+        "/contractor-insurance-fort-lauderdale/",
+        "/blog/electrician-insurance-florida-what-the-state-asks/"
+      ],
+      "related_labels": {
+        "/contractor-insurance-fort-lauderdale/": "Contractor insurance in Fort Lauderdale",
+        "/blog/electrician-insurance-florida-what-the-state-asks/": "What the state asks an electrical contractor to show (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "The work",
+          "items": [
+            {
+              "text": "Your license number and type"
+            },
+            {
+              "text": "Revenue, and payroll split between field and office staff"
+            },
+            {
+              "text": "The split of residential, commercial, service and new-construction work",
+              "why": "new residential construction is priced very differently from service calls"
+            },
+            {
+              "text": "Any solar, generator, fire alarm, high-voltage or utility work",
+              "why": "some insurers will not write one or more of these"
+            },
+            {
+              "text": "The cost of work you subcontract, and certificates from those subcontractors"
+            }
+          ]
+        },
+        {
+          "group": "Vehicles and tools",
+          "items": [
+            {
+              "text": "Vehicles, drivers and where each vehicle is kept overnight"
+            },
+            {
+              "text": "A list of tools and equipment with values"
+            }
+          ]
+        },
+        {
+          "group": "Contracts",
+          "items": [
+            {
+              "text": "The insurance requirements page of your largest contracts",
+              "why": "it is faster to quote to the contract than to change a policy later"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application, ACORD 126 Commercial General Liability Section and, for workers' compensation, the ACORD 130 FL; many also use their own contractor supplement.",
+      "figure": {"img": "headcount", "caption": "The construction industry has its own headcount for workers’ compensation. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\">Fla. Stat. 440.02(20)(b)2</a>.", "alt": "Construction industry: one or more employees, part-time included. Most other private employers: four or more employees, part-time included."},
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "general-contractor-insurance-florida",
+      "group": "commercial",
+      "line": "general-liability",
+      "risk_label": "General contractors",
+      "agile_tag": "General-Contractors",
+      "h1": "General contractor insurance in Florida",
+      "title": "General Contractor Insurance in Florida | AlphaGen",
+      "description": "License requirements, subcontractor certificates and builder's risk: how insurance works for Florida general contractors, and what insurers ask to quote.",
+      "card_title": "General contractors",
+      "card_text": "When you run the job, the subcontractors' insurance is your problem too.",
+      "intro": "A general contractor is insured for two things: its own work and everyone it brings on site. In Florida the second part is written into law, because a contractor can owe workers' compensation to an uninsured subcontractor's employees.",
+      "who": [
+        "Certified and registered general, building and residential contractors, construction managers and developers who pull the permit.",
+        "Subcontractors stepping up to run their own jobs, who are about to collect certificates instead of sending them."
+      ],
+      "includes": [
+        "<strong>General liability</strong> — including completed operations, which matters long after the job closes.",
+        "<strong>Workers' compensation</strong> — your own crew, and the exposure from uninsured subcontractors.",
+        "<strong>Builder's risk</strong> — the building while it is going up, usually written per project.",
+        "<strong>Umbrella or excess</strong> — the higher limits owners and lenders ask for.",
+        "<strong>Surety bonds</strong> — bid, performance and payment bonds. A bond is a surety's promise to the project owner, not insurance for you."
+      ],
+      "faqs": [
+        {
+          "q": "What insurance does a Florida general contractor's license require?",
+          "a": "An affidavit that you carry workers' compensation as the law requires, plus public liability and property damage insurance in amounts set by the Construction Industry Licensing Board (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/489.115\" rel=\"nofollow\">Fla. Stat. 489.115(5)</a>). Our post on <a href=\"/blog/general-contractor-insurance-florida-license-minimums/\">license minimums and the subcontractor rule</a> lists the amounts.",
+          "a_plain": "An affidavit that you carry workers' compensation as the law requires, plus public liability and property damage insurance in amounts set by the Construction Industry Licensing Board (Fla. Stat. 489.115(5)). Our post on license minimums and the subcontractor rule lists the amounts."
+        },
+        {
+          "q": "What happens if my subcontractor has no workers' compensation?",
+          "a": "When a contractor sublets work, it is liable for compensation to the subcontractor's employees unless the subcontractor has secured it (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.10\" rel=\"nofollow\">Fla. Stat. 440.10(1)(b)</a>). Your insurer can also charge premium on that subcontractor's payroll at audit.",
+          "a_plain": "When a contractor sublets work, it is liable for compensation to the subcontractor's employees unless the subcontractor has secured it (Fla. Stat. 440.10(1)(b)). Your insurer can also charge premium on that subcontractor's payroll at audit."
+        },
+        {
+          "q": "Do I have to collect certificates?",
+          "a": "Yes, for workers' compensation. A contractor must require a subcontractor to provide evidence of it, and an exempt corporate officer must provide a copy of the exemption certificate (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.10\" rel=\"nofollow\">Fla. Stat. 440.10(1)(c)</a>).",
+          "a_plain": "Yes, for workers' compensation. A contractor must require a subcontractor to provide evidence of it, and an exempt corporate officer must provide a copy of the exemption certificate (Fla. Stat. 440.10(1)(c))."
+        },
+        {
+          "q": "Is builder's risk part of general liability?",
+          "a": "No. General liability deals with injury and damage to others. Builder's risk insures the project itself during construction, and it is usually a separate policy for each job.",
+          "a_plain": "No. General liability deals with injury and damage to others. Builder's risk insures the project itself during construction, and it is usually a separate policy for each job."
+        },
+        {
+          "q": "How much does general contractor insurance cost in Florida?",
+          "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For general contractors, subcontracted cost and the share of residential work move the price most.",
+          "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For general contractors, subcontracted cost and the share of residential work move the price most."
+        }
+      ],
+      "related": [
+        "contractor-insurance-florida",
+        "builders-risk-insurance-florida",
+        "workers-compensation-insurance-florida",
+        "surety-bonds-florida",
+        "commercial-umbrella-insurance-florida",
+        "/contractor-insurance-boca-raton/",
+        "/blog/general-contractor-insurance-florida-license-minimums/",
+        "/blog/subcontractor-certificate-of-insurance-florida/"
+      ],
+      "related_labels": {
+        "/contractor-insurance-boca-raton/": "Contractor insurance in Boca Raton",
+        "/blog/general-contractor-insurance-florida-license-minimums/": "License minimums and the subcontractor rule (blog)",
+        "/blog/subcontractor-certificate-of-insurance-florida/": "Why general contractors reject a certificate (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "The work",
+          "items": [
+            {
+              "text": "Your license number and the license holder who qualifies the business"
+            },
+            {
+              "text": "Revenue, your own payroll by trade class, and total subcontracted cost",
+              "why": "subcontracted cost is often the largest rating number on a general contractor's policy"
+            },
+            {
+              "text": "The split of new construction, remodeling, residential, commercial and condominium work",
+              "why": "some insurers exclude condominiums or new homes outright"
+            },
+            {
+              "text": "Your largest jobs in the last few years and what is under contract now"
+            }
+          ]
+        },
+        {
+          "group": "Subcontractor controls",
+          "items": [
+            {
+              "text": "A sample subcontract, including indemnity and insurance requirements"
+            },
+            {
+              "text": "How you collect, check and renew certificates",
+              "why": "an uninsured subcontractor's claim and payroll can both land on you"
+            }
+          ]
+        },
+        {
+          "group": "Projects",
+          "items": [
+            {
+              "text": "For builder's risk: address, completed value, construction type, start and finish dates, and site security"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application, ACORD 126 Commercial General Liability Section and, for workers' compensation, the ACORD 130 FL; builder's risk uses the ACORD 147 or the insurer's own form.",
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "salon-insurance-florida",
+      "group": "commercial",
+      "line": "general-liability",
+      "risk_label": "Salons and booth renters",
+      "agile_tag": "Salons",
+      "h1": "Salon and booth renter insurance in Florida",
+      "title": "Salon & Booth Renter Insurance in Florida | AlphaGen",
+      "description": "Insurance for Florida salon owners, booth renters and estheticians: treatment injuries, whose policy answers, and what an insurer asks to quote.",
+      "card_title": "Salons and booth renters",
+      "card_text": "Owners, renters and estheticians: whose policy answers what.",
+      "intro": "A salon has two kinds of risk under one roof: the building, where a client can slip, and the chair, where a service can go wrong. Booth renters add a third question, because the client sees one salon and the insurance may see several businesses.",
+      "who": [
+        "Salon, barbershop, nail, spa and suite owners who employ staff, rent chairs, or do both.",
+        "Booth renters, estheticians and stylists who run their own business inside someone else's salon and need their own certificate."
+      ],
+      "includes": [
+        "<strong>General liability</strong> — slips, falls and damage to others' property.",
+        "<strong>Professional liability</strong> — injury from the service itself, such as a burn or a reaction. Check that the form includes bodily injury.",
+        "<strong>Products</strong> — retail lines you sell, especially anything with your own name on the label.",
+        "<strong>Property and business income</strong> — chairs, stations, stock and income lost after a covered loss.",
+        "<strong>Workers' compensation</strong> — once your headcount reaches Florida's threshold."
+      ],
+      "faqs": [
+        {
+          "q": "Does the salon's policy protect a booth renter?",
+          "a": "Usually not for the renter's own work. A salon policy is written for the salon. A renter who runs a separate business generally needs a separate policy, and many salon owners ask for a certificate naming the salon as an additional insured.",
+          "a_plain": "Usually not for the renter's own work. A salon policy is written for the salon. A renter who runs a separate business generally needs a separate policy, and many salon owners ask for a certificate naming the salon as an additional insured."
+        },
+        {
+          "q": "Does general liability include a bad reaction to a treatment?",
+          "a": "Often not. Many general liability policies exclude professional services, so a reaction, burn or cut from a service may belong on a professional liability form. Ask which of your policies answers it.",
+          "a_plain": "Often not. Many general liability policies exclude professional services, so a reaction, burn or cut from a service may belong on a professional liability form. Ask which of your policies answers it."
+        },
+        {
+          "q": "Do booth renters count toward workers' compensation?",
+          "a": "It depends on whether they are truly independent. Outside construction, Florida's requirement starts at four employees (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/440.02\" rel=\"nofollow\">Fla. Stat. 440.02(20)(b)</a>), and a renter who is really an employee counts. That classification is a question for your attorney or accountant.",
+          "a_plain": "It depends on whether they are truly independent. Outside construction, Florida's requirement starts at four employees (Fla. Stat. 440.02(20)(b)), and a renter who is really an employee counts. That classification is a question for your attorney or accountant."
+        },
+        {
+          "q": "Do I need a salon license before I can be quoted?",
+          "a": "A cosmetology salon may not operate in Florida without a state license (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/477.025\" rel=\"nofollow\">Fla. Stat. 477.025(1)</a>), and insurers usually ask for it along with each professional's license. You can start a quote while the license is in process.",
+          "a_plain": "A cosmetology salon may not operate in Florida without a state license (Fla. Stat. 477.025(1)), and insurers usually ask for it along with each professional's license. You can start a quote while the license is in process."
+        },
+        {
+          "q": "How much does salon insurance cost in Florida?",
+          "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For salons, the services you offer matter most: lash, laser and injection work is priced very differently from cuts and color.",
+          "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For salons, the services you offer matter most: lash, laser and injection work is priced very differently from cuts and color."
+        }
+      ],
+      "related": [
+        "general-liability-insurance-florida",
+        "business-owners-policy-insurance-florida",
+        "professional-liability-insurance-florida",
+        "workers-compensation-insurance-florida",
+        "/blog/salon-liability-insurance-florida/"
+      ],
+      "related_labels": {
+        "/blog/salon-liability-insurance-florida/": "Three risks every salon owner insures too late (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "Services",
+          "items": [
+            {
+              "text": "Every service you offer, and the share of revenue from each",
+              "why": "one higher-risk service can move the whole salon to a different insurer"
+            },
+            {
+              "text": "Any laser, injection, tattoo, permanent makeup or tanning services"
+            },
+            {
+              "text": "Products you sell, and whether any carry your own label"
+            }
+          ]
+        },
+        {
+          "group": "People",
+          "items": [
+            {
+              "text": "Number of employees, and number of booth or suite renters, shown separately",
+              "why": "the insurer needs to know whose work is on your policy"
+            },
+            {
+              "text": "License numbers for the salon and each professional"
+            },
+            {
+              "text": "Certificates of insurance from your renters"
+            }
+          ]
+        },
+        {
+          "group": "Location",
+          "items": [
+            {
+              "text": "Square footage, your lease's insurance requirements, and the value of your build-out and equipment"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 section, or the ACORD 160 for a business owner's policy; many also use their own salon supplement.",
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "hired-and-non-owned-auto-insurance-florida",
+      "group": "commercial",
+      "line": "general-inquiry",
+      "risk_label": "Hired and non-owned auto",
+      "agile_tag": "Hired-Non-Owned-Auto",
+      "h1": "Hired and non-owned auto insurance in Florida",
+      "title": "Hired & Non-Owned Auto Insurance Florida | AlphaGen",
+      "description": "Employees drive their own cars or rent one for work? How Florida businesses add hired and non-owned auto, with or without a company vehicle.",
+      "card_title": "Hired and non-owned auto",
+      "card_text": "For businesses whose people drive cars the business does not own.",
+      "intro": "Hired and non-owned auto insurance is liability coverage for your business when someone drives a rented, borrowed or personal car on your business. It is usually added to another policy, and a business can often buy it without owning a single vehicle.",
+      "who": [
+        "Offices, agencies, caterers, contractors, home health and delivery businesses whose staff run errands or visit clients in their own cars.",
+        "Businesses asked for it by a contract, a landlord or a client's vendor form."
+      ],
+      "includes": [
+        "<strong>Non-owned auto liability</strong> — claims against the business when an employee drives their own car on an errand for you.",
+        "<strong>Hired auto liability</strong> — claims from vehicles the business rents, leases short term or borrows.",
+        "<strong>What it usually leaves out</strong> — damage to the employee's own car, and damage to the rental itself unless hired physical damage is added."
+      ],
+      "faqs": [
+        {
+          "q": "Can I buy hired and non-owned auto without a commercial auto policy?",
+          "a": "Often, yes. Many insurers add it to a general liability policy or a business owner's policy when the business owns no vehicles. If you own even one, it normally goes on the commercial auto policy.",
+          "a_plain": "Often, yes. Many insurers add it to a general liability policy or a business owner's policy when the business owns no vehicles. If you own even one, it normally goes on the commercial auto policy."
+        },
+        {
+          "q": "Whose insurance answers first, the employee's or mine?",
+          "a": "Usually the employee's own auto policy answers first, and the business's non-owned coverage sits behind it. The policy wording decides. We walk through the order in <a href=\"/blog/non-owned-auto-coverage-florida-employee-errand/\">whose policy answers when an employee runs an errand</a>.",
+          "a_plain": "Usually the employee's own auto policy answers first, and the business's non-owned coverage sits behind it. The policy wording decides. We walk through the order in whose policy answers when an employee runs an errand."
+        },
+        {
+          "q": "Does it pay to fix my employee's car?",
+          "a": "No. It is liability coverage for the business. Damage to the employee's own car is a matter for the employee's own policy.",
+          "a_plain": "No. It is liability coverage for the business. Damage to the employee's own car is a matter for the employee's own policy."
+        },
+        {
+          "q": "Is a delivery business the same thing?",
+          "a": "Not to an insurer. Regular delivery, such as food or parcels, is usually underwritten on its own and excluded from the simple version of this coverage. Tell us if deliveries are part of what you do.",
+          "a_plain": "Not to an insurer. Regular delivery, such as food or parcels, is usually underwritten on its own and excluded from the simple version of this coverage. Tell us if deliveries are part of what you do."
+        },
+        {
+          "q": "How much does hired and non-owned auto cost in Florida?",
+          "a": "What drives the price is how many people drive for you, how often and how far, what you spend on rentals, whether you deliver, and the limits you choose.",
+          "a_plain": "What drives the price is how many people drive for you, how often and how far, what you spend on rentals, whether you deliver, and the limits you choose."
+        }
+      ],
+      "related": [
+        "commercial-auto-insurance-florida",
+        "business-owners-policy-insurance-florida",
+        "general-liability-insurance-florida",
+        "commercial-umbrella-insurance-florida",
+        "/blog/hired-and-non-owned-auto-insurance-business-no-vehicles/",
+        "/blog/non-owned-auto-coverage-florida-employee-errand/"
+      ],
+      "related_labels": {
+        "/blog/hired-and-non-owned-auto-insurance-business-no-vehicles/": "The auto exposure in a business that owns no vehicles (blog)",
+        "/blog/non-owned-auto-coverage-florida-employee-errand/": "When an employee runs an errand in their own car (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "Who drives",
+          "items": [
+            {
+              "text": "How many employees drive for work, how often, and for what"
+            },
+            {
+              "text": "Whether you check driving records and ask for proof of personal auto insurance",
+              "why": "the employee's own policy usually answers first, so insurers want to know it exists"
+            },
+            {
+              "text": "Any delivery, passenger or long-distance driving",
+              "why": "these are usually excluded or priced separately"
+            }
+          ]
+        },
+        {
+          "group": "Rentals",
+          "items": [
+            {
+              "text": "What you spend on rented vehicles in a year, and the types you rent"
+            }
+          ]
+        },
+        {
+          "group": "Contracts",
+          "items": [
+            {
+              "text": "The limit a contract or vendor form requires, with the exact wording"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 section, or the ACORD 127 Business Auto Section when the business also owns vehicles.",
+      "figure": {"img": "cars", "caption": "Three kinds of vehicle to ask about, including the ones you do not own.", "alt": "Owned vehicles are titled to the business and go on the schedule. Hired vehicles are rented, leased or borrowed. Non-owned vehicles are employees’ own cars used on your errand."},
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "apartment-building-insurance-florida",
+      "group": "commercial",
+      "line": "commercial",
+      "risk_label": "Apartment buildings",
+      "agile_tag": "Apartments",
+      "h1": "Apartment building insurance in Florida",
+      "title": "Apartment Building Insurance in Florida | AlphaGen",
+      "description": "Insurance for Florida apartment owners: wind, roof age, liability and the state's security checklist, plus what an underwriter asks to quote.",
+      "card_title": "Apartment buildings",
+      "card_text": "Property, wind and liability for owners of rental buildings.",
+      "intro": "An apartment building is insured twice over: for what a storm or a fire does to the structure, and for what happens to the people who live in it. In Florida both halves turn on details an owner can document, such as the roof, the wind features, the locks and the lights.",
+      "who": [
+        "Owners of apartment buildings and garden-style communities, from small walk-ups to larger properties, and the managers who run them.",
+        "Buyers whose lender needs proof of wind, flood and liability coverage before closing."
+      ],
+      "includes": [
+        "<strong>Building</strong> — the structure, on replacement cost or actual cash value terms.",
+        "<strong>Loss of rents</strong> — income lost while covered damage makes units unrentable.",
+        "<strong>Wind and named storm</strong> — included, written with its own deductible, or placed separately.",
+        "<strong>General liability</strong> — injuries on the premises. Ask whether assault, battery and habitability claims are excluded.",
+        "<strong>Ordinance or law</strong> — the added cost of rebuilding an older building to current code.",
+        "<strong>Flood</strong> — almost always a separate policy."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between landlord insurance and apartment building insurance?",
+          "a": "Mostly size and form. Houses and one- to four-unit rentals are usually written on a dwelling or landlord policy. Larger buildings move to a commercial property and liability program, which asks for more detail on the building and the tenants.",
+          "a_plain": "Mostly size and form. Houses and one- to four-unit rentals are usually written on a dwelling or landlord policy. Larger buildings move to a commercial property and liability program, which asks for more detail on the building and the tenants."
+        },
+        {
+          "q": "Does Florida law reward better security at an apartment building?",
+          "a": "It can. Owners of residential properties with five or more units on a parcel who put a listed set of security measures in place have a presumption against liability for certain crimes committed there by outsiders (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/768.0706\" rel=\"nofollow\">Fla. Stat. 768.0706</a>). Our post goes through <a href=\"/blog/florida-apartment-security-law-checklist/\">the checklist</a>.",
+          "a_plain": "It can. Owners of residential properties with five or more units on a parcel who put a listed set of security measures in place have a presumption against liability for certain crimes committed there by outsiders (Fla. Stat. 768.0706). Our post goes through the checklist."
+        },
+        {
+          "q": "How much notice must an insurer give before it drops an apartment building?",
+          "a": "For commercial residential property, which includes apartment buildings, Florida requires at least 120 days' written notice of nonrenewal, with some exceptions (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/627.4133\" rel=\"nofollow\">Fla. Stat. 627.4133(2)(b)</a>).",
+          "a_plain": "For commercial residential property, which includes apartment buildings, Florida requires at least 120 days' written notice of nonrenewal, with some exceptions (Fla. Stat. 627.4133(2)(b))."
+        },
+        {
+          "q": "Does roof age matter?",
+          "a": "Yes. Roof age, material and condition are among the first questions on a Florida building. A recent roof report and wind-mitigation inspection often decide how many insurers will look at it.",
+          "a_plain": "Yes. Roof age, material and condition are among the first questions on a Florida building. A recent roof report and wind-mitigation inspection often decide how many insurers will look at it."
+        },
+        {
+          "q": "How much does apartment building insurance cost in Florida?",
+          "a": "What drives the price is the property itself: its location and flood zone, its age, roof and construction, its wind-mitigation features, the number of units and how they are rented, the limits and deductibles chosen, and its claims history.",
+          "a_plain": "What drives the price is the property itself: its location and flood zone, its age, roof and construction, its wind-mitigation features, the number of units and how they are rented, the limits and deductibles chosen, and its claims history."
+        }
+      ],
+      "related": [
+        "landlord-insurance-florida",
+        "commercial-property-insurance-florida",
+        "flood-insurance-florida",
+        "commercial-umbrella-insurance-florida",
+        "/multifamily-hoa-insurance-broward-county/",
+        "/multifamily-hoa-insurance-palm-beach-county/",
+        "/blog/florida-apartment-security-law-checklist/"
+      ],
+      "related_labels": {
+        "/multifamily-hoa-insurance-broward-county/": "Multifamily and HOA insurance in Broward County",
+        "/multifamily-hoa-insurance-palm-beach-county/": "Multifamily and HOA insurance in Palm Beach County",
+        "/blog/florida-apartment-security-law-checklist/": "Florida's apartment security checklist (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Ownership and tenants",
+          "items": [
+            {
+              "text": "The owning entity, years owned, and who manages the property"
+            },
+            {
+              "text": "Number of buildings and units, occupancy, and how units are rented: annual, short-term, student, senior or subsidized",
+              "why": "some insurers will not write one or more of these"
+            }
+          ]
+        },
+        {
+          "group": "Building details",
+          "items": [
+            {
+              "text": "Construction type, year built, square footage and number of stories, for each building"
+            },
+            {
+              "text": "Roof type and age, and updates to the wiring, plumbing and heating and cooling"
+            },
+            {
+              "text": "Fire protection: sprinklers, alarms and the local protection class"
+            },
+            {
+              "text": "Wind-mitigation features such as roof-to-wall connections and opening protection",
+              "why": "in Florida these drive much of the wind premium, and Florida requires insurers to offer credits for them"
+            },
+            {
+              "text": "Flood zone"
+            }
+          ]
+        },
+        {
+          "group": "Safety and security",
+          "items": [
+            {
+              "text": "Pools, gyms, playgrounds, balconies and other shared features"
+            },
+            {
+              "text": "Locks, lighting, cameras and gates, and any recent security assessment"
+            },
+            {
+              "text": "A log of incidents and how they were handled"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application and ACORD 140 Property Section, with the ACORD 126 for liability and a schedule of buildings; many also use their own habitational supplement.",
+      "figure": {"img": "notice", "caption": "General notice rules for Florida insurers. Source: <a href=\"https://www.flsenate.gov/Laws/Statutes/2026/627.4133\">Fla. Stat. 627.4133</a>. Exceptions apply.", "alt": "45 days’ notice of nonrenewal or of the renewal premium on most property and casualty policies. 120 days’ notice of nonrenewal on residential property policies, including apartment buildings and condominium associations."},
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
+    },
+    {
+      "slug": "catering-food-truck-insurance-florida",
+      "group": "commercial",
+      "line": "general-liability",
+      "risk_label": "Caterers and food trucks",
+      "agile_tag": "Catering",
+      "h1": "Catering and food truck insurance in Florida",
+      "title": "Catering & Food Truck Insurance in Florida | AlphaGen",
+      "description": "Insurance for Florida caterers and food trucks: venue certificates, the truck itself, alcohol at events, and what insurers ask to quote.",
+      "card_title": "Caterers and food trucks",
+      "card_text": "Venue certificates, the truck, the kitchen and alcohol at events.",
+      "intro": "A caterer or food truck works in other people's spaces, so the paperwork comes first: the venue, the event planner or the commissary wants a certificate before you can set up. Behind it sit a kitchen, a vehicle and, at some events, a bar.",
+      "who": [
+        "Food trucks, trailers, caterers, private chefs, pop-ups and commissary-based kitchens working in Florida.",
+        "Restaurants that cater on the side, because off-site work is often not what the restaurant policy was quoted for."
+      ],
+      "includes": [
+        "<strong>General liability</strong> — guest injuries and foodborne-illness claims at your truck or a client's venue.",
+        "<strong>Commercial auto</strong> — the truck or van on the road, which general liability does not include.",
+        "<strong>Equipment</strong> — the kitchen built into the truck and the gear you carry, often on an inland marine form.",
+        "<strong>Liquor liability</strong> — when you sell or serve alcohol at an event.",
+        "<strong>Workers' compensation</strong> — event staff count toward Florida's headcount, part-time included."
+      ],
+      "faqs": [
+        {
+          "q": "What does a venue mean by 'additional insured'?",
+          "a": "It wants to be added to your liability policy for your event, not just shown a certificate. The certificate is evidence; the endorsement is what changes the policy. Send us the venue's wording before the event date.",
+          "a_plain": "It wants to be added to your liability policy for your event, not just shown a certificate. The certificate is evidence; the endorsement is what changes the policy. Send us the venue's wording before the event date."
+        },
+        {
+          "q": "Is the truck covered by my general liability policy?",
+          "a": "No. The vehicle belongs on a commercial auto policy, and the kitchen equipment inside it often needs its own line. Ask how each insurer treats equipment that is bolted to the truck.",
+          "a_plain": "No. The vehicle belongs on a commercial auto policy, and the kitchen equipment inside it often needs its own line. Ask how each insurer treats equipment that is bolted to the truck."
+        },
+        {
+          "q": "Do I need a permit from every city I work in?",
+          "a": "Florida keeps licensing of mobile food vehicles at the state level, and a city may not require its own separate license for them (<a href=\"https://www.flsenate.gov/Laws/Statutes/2026/509.102\" rel=\"nofollow\">Fla. Stat. 509.102</a>). Cities can still regulate other parts of the operation. Venues and commissaries set their own insurance rules.",
+          "a_plain": "Florida keeps licensing of mobile food vehicles at the state level, and a city may not require its own separate license for them (Fla. Stat. 509.102). Cities can still regulate other parts of the operation. Venues and commissaries set their own insurance rules."
+        },
+        {
+          "q": "What if we serve alcohol at an event?",
+          "a": "Tell us first. Serving alcohol brings its own license and its own insurance, and a general liability form usually excludes it for a business that sells or serves alcohol.",
+          "a_plain": "Tell us first. Serving alcohol brings its own license and its own insurance, and a general liability form usually excludes it for a business that sells or serves alcohol."
+        },
+        {
+          "q": "How much does food truck insurance cost in Florida?",
+          "a": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For a food truck, the value of the truck and its equipment, where it is kept and how far it travels also count.",
+          "a_plain": "What drives the price is the business itself: what it does, its revenue or payroll, its location, its claims history, the limits and deductibles chosen, and the insurer's appetite for that class of business. For a food truck, the value of the truck and its equipment, where it is kept and how far it travels also count."
+        }
+      ],
+      "related": [
+        "restaurant-insurance-florida",
+        "commercial-auto-insurance-florida",
+        "event-insurance-florida",
+        "inland-marine-insurance-florida",
+        "/blog/food-truck-insurance-florida-venues/",
+        "/blog/liquor-liability-insurance-florida/"
+      ],
+      "related_labels": {
+        "/blog/food-truck-insurance-florida-venues/": "One state license, many venues: food truck insurance (blog)",
+        "/blog/liquor-liability-insurance-florida/": "Liquor liability in Florida: what the statute says (blog)"
+      },
+      "insurer_requests": [
+        {
+          "group": "Business basics",
+          "items": [
+            {
+              "text": "Legal name, entity type and FEIN"
+            },
+            {
+              "text": "Years in business and a description of operations"
+            },
+            {
+              "text": "Locations and, where relevant, the class code that best describes the business",
+              "why": "the class code sets which rating base and rate an underwriter uses"
+            }
+          ]
+        },
+        {
+          "group": "Operations",
+          "items": [
+            {
+              "text": "Annual sales, shown separately for food, alcohol, catering and retail"
+            },
+            {
+              "text": "How many events a year, the largest guest count, and where you work"
+            },
+            {
+              "text": "What you cook on board: propane, fryers and open flame",
+              "why": "cooking method is the main fire question on a food truck"
+            },
+            {
+              "text": "The commissary or kitchen you use, and any storage location"
+            }
+          ]
+        },
+        {
+          "group": "Truck and equipment",
+          "items": [
+            {
+              "text": "Year, make, value and VIN of each truck or trailer, and where it is parked overnight"
+            },
+            {
+              "text": "Value of built-in and portable equipment"
+            },
+            {
+              "text": "The fire-suppression system and its service dates"
+            },
+            {
+              "text": "Drivers, with license numbers and dates of birth"
+            }
+          ]
+        },
+        {
+          "group": "Contracts",
+          "items": [
+            {
+              "text": "The insurance page from your venue, commissary or festival contract"
+            }
+          ]
+        },
+        {
+          "group": "History",
+          "items": [
+            {
+              "text": "Three to five years of currently valued loss runs from your current and prior insurers",
+              "why": "they show claims the insurer would otherwise only learn about later"
+            },
+            {
+              "text": "Your current insurer, current premium and expiration date"
+            }
+          ]
+        }
+      ],
+      "application_forms": "Application forms: most insurers start from the industry-standard ACORD 125 Commercial Insurance Application with the ACORD 126 section, the ACORD 127 Business Auto Section for the truck and, where alcohol is served, the ACORD 803 Liquor Liability Section.",
+      "pricing": null,
+      "last_reviewed": "2026-12-20",
+      "magnet": null
     },
     {
       "slug": "homeowners-insurance-florida",

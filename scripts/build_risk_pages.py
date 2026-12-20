@@ -105,7 +105,11 @@ MAGNETS = {
 
 def magnet_for(page):
     """Which lead magnet a risk page shows (W1 brief: cyber -> cyber pages,
-    ebook -> commercial pages, relocation guide -> home and condo pages)."""
+    ebook -> commercial pages, relocation guide -> home and condo pages).
+    A page's own "magnet" key wins (2026-12-20): null means no box, because a box's
+    data-cta link is a second CTA and a NEW page may carry exactly one (content-rules)."""
+    if "magnet" in page:
+        return page["magnet"]
     if page["line"] == "cyber" or page["slug"].startswith("cyber-"):
         return "cyber"
     if page["slug"] in ("homeowners-insurance-florida", "condo-insurance-florida"):
