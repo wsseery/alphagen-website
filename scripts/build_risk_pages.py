@@ -32,7 +32,7 @@ HOME = ROOT / "index.html"
 SITE = "https://alphageninsurance.com"
 HUB_SLUG = "insurance"
 SITEMAP_START, SITEMAP_END = "<!-- RISK:START -->", "<!-- RISK:END -->"
-ASSET_VERSION = "20261209"
+ASSET_VERSION = "20261220"
 NAV_LABEL = "Coverage"
 
 GROUPS = [("commercial", "Business insurance"), ("personal", "Home and personal insurance")]
