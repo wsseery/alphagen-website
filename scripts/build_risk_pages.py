@@ -32,7 +32,7 @@ HOME = ROOT / "index.html"
 SITE = "https://alphageninsurance.com"
 HUB_SLUG = "insurance"
 SITEMAP_START, SITEMAP_END = "<!-- RISK:START -->", "<!-- RISK:END -->"
-ASSET_VERSION = "20261209"
+ASSET_VERSION = "20261220"
 NAV_LABEL = "Coverage"
 
 GROUPS = [("commercial", "Business insurance"), ("personal", "Home and personal insurance")]
@@ -351,6 +351,57 @@ def faq_section(page):
     return "\n".join(out)
 
 
+# --- AI-search work (2026-12-20): review date, sources, definitions -------------
+# Primary sources only: state agencies and statute/rule text. Nothing else is listed.
+PRIMARY_HOSTS = (".gov", ".fl.us", "myfloridacfo.com", "myfloridalicense.com", "flrules.org")
+LINK_RE = re.compile(r'<a\s+[^>]*?href="(https?://[^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+
+
+def long_date(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def review_line(page):
+    return (f'    <p class="small last-reviewed">Last reviewed '
+            f'<time datetime="{e(page["last_reviewed"])}">{long_date(page["last_reviewed"])}</time>.</p>')
+
+
+def page_sources(page):
+    """Explicit `sources` from the JSON, else every primary-source link the page already cites."""
+    if page.get("sources"):
+        return [(s["label"], s["url"]) for s in page["sources"]]
+    chunks = [page["intro"], *page["who"], *page["includes"], page.get("figure", {}).get("caption", "")]
+    chunks += [f["a"] for f in page["faqs"]]
+    seen, out = set(), []
+    for chunk in chunks:
+        for href, text in LINK_RE.findall(chunk or ""):
+            host = re.sub(r"^https?://", "", href).split("/")[0].lower()
+            if href in seen or not host.endswith(PRIMARY_HOSTS):
+                continue
+            seen.add(href)
+            out.append((visible(text), href))
+    return out
+
+
+def sources_section(page):
+    items = page_sources(page)
+    if not items:
+        return ""
+    lis = "\n".join(f'      <li><a href="{e(u)}" rel="nofollow">{e(t)}</a></li>' for t, u in items)
+    return ('    <h2 id="sources">Sources</h2>\n'
+            '    <p class="small">Primary sources cited on this page. Read them before you rely on a figure or a rule.</p>\n'
+            f'    <ul>\n{lis}\n    </ul>\n\n')
+
+
+def definitions_section(page):
+    defs = page.get("definitions")
+    if not defs:
+        return ""
+    rows = "\n".join(f"      <dt>{d['term']}</dt>\n      <dd>{d['text']}</dd>" for d in defs)
+    return f'    <h2 id="definitions">{e(page.get("definitions_heading", "In plain words"))}</h2>\n    <dl>\n{rows}\n    </dl>\n\n'
+
+
 def related_section(page, by_slug):
     links = []
     for r in page.get("related", []):
@@ -372,9 +423,11 @@ def risk_page(page, cfg, by_slug, parts):
     <p class="small"><a href="/">Home</a> &rsaquo; <a href="/{HUB_SLUG}/">{NAV_LABEL}</a> &rsaquo; {e(page['h1'])}</p>
     <h1>{e(page.get('h1_display', page['h1']))}</h1>
     {CTA_STRIP}
-    <p class="lead">{page['intro']}</p>
+    <p class="lead{' answer-first' if page.get('answer_source') else ''}">{page['intro']}</p>
     <p>{cfg['agency_line']}</p>
+{review_line(page)}
 
+{definitions_section(page)}
     <h2 id="who">Who it's for</h2>
 {paras(page['who'])}
 
@@ -390,7 +443,7 @@ def risk_page(page, cfg, by_slug, parts):
 
 {magnet_html(page)}{faq_section(page)}
 
-{related_section(page, by_slug)}
+{sources_section(page)}{related_section(page, by_slug)}
 
     <h2 id="quote">{e(page.get('form_heading', cfg['form_heading']))}</h2>
     <p>{cfg['form_intro']}</p>
@@ -569,6 +622,20 @@ def validate(data, built):
                 if not pr or not any(d in fig["text"] for fig in pr["figures"]):
                     errs.append(f"{p['slug']}: FAQ dollar figure {d} is not an approved pricing figure")
             outside = outside.replace(f["a"], " ")
+        # A legal minimum quoted from a rule is not a premium. It may sit in the opening
+        # paragraph (class "answer-first") only when the page names `answer_source` and
+        # links to it from that same paragraph.
+        am = re.search(r'<p class="lead answer-first">.*?</p>', outside, re.S)
+        if am and not p.get("answer_source"):
+            errs.append(f"{p['slug']}: answer-first paragraph without answer_source")
+        if am and p.get("answer_source"):
+            if p["answer_source"] not in am.group(0):
+                errs.append(f"{p['slug']}: answer-first paragraph does not link to answer_source")
+            outside = outside.replace(am.group(0), " ")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.get("last_reviewed", "")):
+            errs.append(f"{p['slug']}: last_reviewed must be YYYY-MM-DD")
+        if "Last reviewed" not in main:
+            errs.append(f"{p['slug']}: visible 'Last reviewed' line missing")
         stray = DOLLAR_RE.findall(visible(outside))
         if stray:
             errs.append(f"{p['slug']}: dollar figures outside the pricing block: {stray}")
