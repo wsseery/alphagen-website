@@ -304,7 +304,7 @@
       "related_labels": {
         "/blog/general-liability-insurance-plain-english/": "General liability in plain English (blog)",
         "/general-liability-insurance-broward-county/": "General liability insurance in Broward County",
-        "/business-insurance-boca-raton/": "Business insurance in Boca Raton"
+        "/business-insurance-boca-raton/": "General liability and business insurance in Boca Raton"
       },
       "insurer_requests": [
         {
@@ -1275,10 +1275,10 @@
         "general-liability-insurance-florida",
         "contractor-insurance-florida",
         "commercial-auto-insurance-florida",
-        "/blog/commercial-umbrella-insurance-when-needed/"
+        "/blog/commercial-umbrella-insurance-when-needed/", "/business-insurance-boca-raton/"
       ],
       "related_labels": {
-        "/blog/commercial-umbrella-insurance-when-needed/": "When an umbrella is actually needed (blog)"
+        "/blog/commercial-umbrella-insurance-when-needed/": "When an umbrella is actually needed (blog)", "/business-insurance-boca-raton/": "Business and umbrella liability in Boca Raton"
       },
       "insurer_requests": [
         {
