@@ -358,12 +358,15 @@
       else if (s.quotes.length) { var pick = startBox.querySelector('[name="quoteId"]'); if (pick) fillQuotes(pick, s.quotes); }
     }
 
+    /* Generic insurer labels (Bill, 2026-12-24): the client page never names an insurer. */
+    function insurerLabel(q, i) { return (q.surplus ? 'Surplus lines insurer ' : 'Insurer ') + String.fromCharCode(65 + i); }
+
     function prices(s) {
       var p = s.price, out = [el('p', { 'class': 'eyebrow', text: s.label })];
       if (s.quotes.length) {
         out.push(el('h2', { text: s.quotes.length > 1 ? 'Your quotes' : 'Your quote' }));
-        s.quotes.forEach(function (q) {
-          out.push(el('div', { 'class': 'iq-quote' }, el('div', {}, el('strong', { text: q.carrier }), q.surplus ? el('span', { 'class': 'iq-flag', text: 'Surplus lines' }) : null),
+        s.quotes.forEach(function (q, i) {
+          out.push(el('div', { 'class': 'iq-quote' }, el('div', {}, el('strong', { text: insurerLabel(q, i) }), q.surplus ? el('span', { 'class': 'iq-flag', text: 'Surplus lines' }) : null),
             el('p', { 'class': 'iq-price' }, money(q.premium), el('small', { text: q.per === 'year' ? ' a year' : ' for six months' })),
             q.terms ? el('p', { 'class': 'iq-terms', text: q.terms }) : null, q.valid_until ? el('p', { 'class': 'iq-terms', text: 'Good until ' + nice(q.valid_until) }) : null));
         });
@@ -380,8 +383,8 @@
       }
       if (p.buyUrl && !s.started) {
         out.push(el('div', { 'class': 'iq-self' }, el('h3', { text: 'Need a certificate today?' }),
-          el('p', { text: 'You can price and buy directly from ' + p.carrier + ', and download the certificate as soon as you pay. AlphaGen earns a commission if you do.' }),
-          el('a', { href: p.buyUrl, target: '_blank', rel: 'noopener', 'class': 'btn btn-outline', text: 'Continue with ' + p.carrier, onclick: function () { track('instant_quote_self_serve', { form_line: 'instant-' + s.line, carrier: p.carrier }); } })));
+          el('p', { text: 'You can price and buy directly from the insurer online, and download the certificate as soon as you pay. AlphaGen earns a commission if you do.' }),
+          el('a', { href: p.buyUrl, target: '_blank', rel: 'noopener', 'class': 'btn btn-outline', text: 'Continue to the insurer', onclick: function () { track('instant_quote_self_serve', { form_line: 'instant-' + s.line, carrier: p.carrier }); } })));
       }
       if (s.status === 'bound' || s.status === 'certificate_sent') out.push(el('p', { 'class': 'iq-good', text: s.status === 'bound' ? 'Your policy is in force.' : 'Your policy is in force and your certificate has been sent.' }));
       return out;
@@ -390,7 +393,7 @@
     function nice(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); }
     function fillQuotes(select, quotes) {
       var had = select.value;
-      select.replaceChildren(el('option', { value: '', text: 'Choose' }), quotes.map(function (q) { return el('option', { value: q.id, text: q.carrier + ', ' + money(q.premium) }); }).concat(el('option', { value: 'help', text: 'Help me choose' })).reduce(function (f, o) { f.appendChild(o); return f; }, document.createDocumentFragment()));
+      select.replaceChildren(el('option', { value: '', text: 'Choose' }), quotes.map(function (q, i) { return el('option', { value: q.id, text: insurerLabel(q, i) + ', ' + money(q.premium) }); }).concat(el('option', { value: 'help', text: 'Help me choose' })).reduce(function (f, o) { f.appendChild(o); return f; }, document.createDocumentFragment()));
       select.value = had || (quotes.length === 1 ? String(quotes[0].id) : '');
     }
 
