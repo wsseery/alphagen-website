@@ -76,6 +76,15 @@ Pages. Rebuilt from WordPress/Bluehost in Sep 2026 on the same stack as `savings
   and the matching `.magnet` box, both from `scripts/add_page_ctas.py` (idempotent; `--check`). The
   strip links to the page's `#quote` anchor and is deliberately not a counted CTA. Both fire
   `click_call` / `click_quote` (with `cta_location`); tel: links still fire `phone_click` as well.
+- **Instant quote (2026-12-24).** `/instant-quote/`, one noindex page per coverage and Bill's desk at
+  `/instant-quote/desk/` are written by `scripts/build_instant_quote.py`; edit that, not the pages. They load
+  `assets/js/instant-quote.js`, `instant-desk.js` and `assets/css/instant-quote.css`, kept apart from `site.js` and
+  `site.css` because no other page needs them. They call a second Worker, **`alphagen-instant-api`** at `/api/instant/*`
+  (source: `01_AlphaGen/quote-api/instant/` on Drive), so the regular forms never depend on it. If it does not answer,
+  the page sends the request to `/api/quote`. Prices and their limits live in that Worker's `pricing.js`, never here.
+  These forms carry `data-ag-secure` so `site.js` leaves them alone; `instant-quote.js` fires `generate_lead` once,
+  after a request is stored, with `form_line` `instant-<coverage>`, and adds the Agile tag `INS-Src-Instant-Quote`.
+  A certificate or "in force" is only ever said after Bill sets that status in the desk.
 - `redirects.csv` records the site's 301s, served by Cloudflare Redirect Rules on the
   alphageninsurance.com zone, not Bulk Redirects. Editing the file does not change Cloudflare.
   Each new row needs a matching rule added by hand: wildcard `https://alphageninsurance.com/<old-path>*`,
