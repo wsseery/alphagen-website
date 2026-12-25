@@ -1,0 +1,73 @@
+/* Instant quote pages and the quote desk. Loaded only there; everything shared
+   (tokens, .btn, .ag-form) comes from site.css. */
+.mcta { display: none !important; }              /* it would cover the chat box */
+#iq, #desk { scroll-margin-top: 5.5rem; }
+#desk { min-height: 60vh; }
+.article p + h2 { margin-top: 2.25rem; }
+#iq > h2 { margin-bottom: 1.25rem; }
+
+.iq-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.iq-line { display: grid; gap: 0.25rem; align-content: start; padding: 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; transition: border-color var(--transition); }
+.iq-line strong { font-family: var(--font-display); color: var(--navy); }
+.iq-line span { color: var(--text-muted); font-size: 0.95rem; }
+.iq-line:hover, .iq-line:focus-visible { border-color: var(--teal); background: var(--surface); }
+
+.iq-form { max-width: 46rem; }
+.iq-form fieldset { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.15rem 1.25rem; }
+.iq-form fieldset + fieldset { margin-top: 1rem; }
+.iq-form legend { font-family: var(--font-display); font-size: 1.2rem; color: var(--navy); margin-bottom: 1rem; }
+.iq-form .ag-field:has([name="address"]), .iq-form .ag-field:has(textarea), .iq-form .ag-field:has([name="leases"]), .iq-form .ag-field:has([name="mfa"]), .iq-form .ag-check { grid-column: 1 / -1; }
+
+.iq-live { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.iq-main, .iq-side { display: grid; gap: 1.5rem; min-width: 0; }
+.iq-side > div { display: grid; gap: 1.5rem; }
+.iq-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; min-width: 0; }
+.iq-panel h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
+.iq-panel p + p { margin-top: 0.75rem; }
+.iq-panel summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.iq-price { font-family: var(--font-display); font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.2; color: var(--navy); margin: 0.25rem 0; font-variant-numeric: tabular-nums; }
+.iq-price small { font-family: var(--font-body); font-size: 1rem; color: var(--text-muted); }
+.iq-part { font-weight: 600; }
+.iq-small, .iq-ref { font-size: 0.88rem; color: var(--text-muted); }
+.iq-quote { padding: 1rem 0; border-top: 1px solid var(--border); }
+.iq-terms { color: var(--text-muted); white-space: pre-line; }
+.iq-quote .iq-terms + .iq-terms { margin-top: 0.25rem; }
+.iq-flag { margin-left: 0.6rem; font-size: 0.8rem; font-weight: 600; color: var(--gold-deep); }
+.iq-self { background: var(--surface-2); }
+.iq-panel > .iq-self { margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; }
+.iq-self .btn { margin-top: 1rem; }
+.iq-good { font-weight: 600; color: #14663B; }
+
+.iq-log { list-style: none; margin: 0; padding: 0; max-height: 24rem; overflow-y: auto; display: grid; gap: 0.75rem; margin-bottom: 1rem; }
+#main .iq-log > .iq-msg { margin: 0; }
+.iq-msg { max-width: 88%; padding: 0.6rem 0.85rem; border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+.iq-msg p { white-space: pre-line; }
+.iq-client { justify-self: end; background: var(--surface-2); }
+.iq-system { max-width: 100%; background: none; padding: 0; color: var(--text-muted); font-size: 0.92rem; }
+.iq-who { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+.iq-chat { display: grid; gap: 0.5rem; }
+.iq-chat label { font-weight: 600; font-size: 0.9rem; }
+.iq-chat textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; resize: vertical; }
+.iq-chat textarea:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(44, 92, 122, 0.2); }
+.iq-chat .btn { justify-self: end; }
+.iq-warn { color: #9B1C1C; font-weight: 600; margin-bottom: 0.75rem; }
+.iq-live .ag-form { max-width: none; width: 100%; margin: 0; }
+.iq-live .ag-form h2 { font-size: 1.35rem; }
+.iq-call { padding: 1rem 0 0; background: none; border: 0; }
+.iq-more { display: grid; gap: 1.15rem; }
+.iq-more[hidden] { display: none; }
+
+.iq-list { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.iq-row { display: grid; gap: 0.1rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); }
+.iq-row:hover { border-color: var(--teal); }
+.iq-waiting { background: var(--surface-2); border-color: var(--teal); }
+.iq-stuck { padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 8px; background: #FDECEC; color: #9B1C1C; }
+.iq-plain { padding: 0; border: 0; background: none; gap: 0.6rem; margin-bottom: 0.75rem; }
+.iq-facts > div { padding: 0.45rem 0; border-top: 1px solid var(--border); }
+.iq-facts dt { font-size: 0.82rem; color: var(--text-muted); }
+.iq-facts dd { overflow-wrap: anywhere; }
+.iq-facts + .iq-facts { margin-top: 1.25rem; }
+
+@media (max-width: 800px) { .iq-live { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .iq-form fieldset { grid-template-columns: minmax(0, 1fr); } .iq-panel { padding: 1.15rem; } }
+@media (prefers-reduced-motion: reduce) { .iq-line { transition: none; } }
