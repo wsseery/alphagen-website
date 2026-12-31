@@ -139,6 +139,10 @@ Draft, do not ship. Commits, pushes and PRs are fine without asking. **Merging t
 release.** Who may merge is set by GLOBAL_INSTRUCTIONS §8a: a content-only PR merges itself once
 its required checks pass; every other PR needs Bill's explicit "ship it." Never merge by hand,
 never use `--admin`. Never touch DNS, Cloudflare, Bluehost, JotForm or Google accounts from here.
+One exception (Bill, 2026-12-31; GLOBAL core §8): the Thursday "Weekly SEO + hashtag + groups
+review" task merges its own `seo-weekly-*` and `go-links-*` PRs once every check on the head is
+green on GitHub and the PR is mergeable: metadata and wording only (titles, descriptions, H1,
+intro) or new `/go/` redirect pages; squash, head SHA pinned, never `--admin`. Nothing else.
 
 The §8a gate is `.github/workflows/content-automerge.yml` (classification and the auto-merge
 switch), `content-gate.yml` (`playwright`, `compliance-grep`) and `content-rules.yml`, with the
