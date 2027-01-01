@@ -31,6 +31,13 @@ const VIEWPORTS = [
 // Hosts that refuse automated requests outright. A 401/403/429/999 from them
 // is reported as a note, not a failure; a 404 or a dead host still fails.
 const BOT_WALL = new Set([401, 403, 429, 999]);
+// facebook.com answers 400 (not 403) to requests from GitHub's runners while
+// the page is live: www.facebook.com/alphagenins answered 400 in CI on
+// 2027-01-01 and 302 to the Page from elsewhere the same minute. Only that
+// host's 400 is a note; a 400 from any other host, and a 404 anywhere, still fail.
+const HOST_BOT_WALL = { 'www.facebook.com': new Set([400]), 'facebook.com': new Set([400]) };
+const isBotWall = (url, status) =>
+  BOT_WALL.has(status) || Boolean(HOST_BOT_WALL[new URL(url).host]?.has(status));
 
 const failures = [];
 const notes = [];
@@ -132,7 +139,7 @@ for (const path of pages) {
         const target = internal ? url.replace(/^https?:\/\/(www\.)?alphageninsurance\.com/, `http://127.0.0.1:${port}`) : url;
         const status = await checkLink(page.request, target, !internal);
         if (typeof status === 'number' && status < 400) continue;
-        if (!internal && BOT_WALL.has(status)) {
+        if (!internal && isBotWall(url, status)) {
           notes.push(`\`${path}\`: ${url} answered ${status} to an automated request — check it by hand`);
         } else if (!internal && typeof status === 'string' && /timeout|ECONNRESET/i.test(status)) {
           // A host that drops the runner's requests instead of refusing them
